@@ -1,0 +1,9 @@
+{
+  "dependencies": [],
+  "imports": [
+    "OptimalOTS.Riscv"
+  ],
+  "source": "namespace OtsRiscvProbe\n\n/-- Checker probe: a one-instruction ECALL image halts and rejects in 1 cycle.\nWith all registers zero, `t0 = 0` selects HALT and `a0 = 0` rejects, so the run\nis `pure (some (false, 1))`. This exercises the exact machine closure the full\n`ots-upper-riscv-340` / `ots-upper-riscv-hint-309` formalization needs\n(`OptimalOTS.Riscv.execute`, `RiscvZkvm.Rv64.loadProgram`, `MachineState`,\n`Instr`, BitVec arithmetic) without any OTS scheme, security, or refinement\nproof. It establishes no new result and claims no milestone. -/\ntheorem probe_execute_ecall_halt :\n    OptimalOTS.Riscv.execute 1\n      ({ regs := fun _ => 0, mem := fun _ => 0,\n         code := RiscvZkvm.Rv64.loadProgram OptimalOTS.Riscv.codeBase\n           [RiscvZkvm.Rv64.Instr.ECALL],\n         pc := OptimalOTS.Riscv.codeBase } : RiscvZkvm.Rv64.MachineState)\n      = pure (some (false, 1)) := by\n  rfl\n\nend OtsRiscvProbe\n",
+  "theorem": "OtsRiscvProbe.probe_execute_ecall_halt",
+  "version": 2
+}

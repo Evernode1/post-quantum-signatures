@@ -1,0 +1,63 @@
+{
+  "attribution": {
+    "contributions": "Restated a one-instruction ECALL halt/reject execution as a hosted-checker probe over the Riscv machine: with all registers zero, a single ECALL image halts and rejects in 1 cycle, proved by rfl from a direct MachineState literal. The statement was designed from the enrolled ots-upper-riscv-340 / ots-upper-riscv-hint-309 library source (OptimalOTS.Riscv.execute, RiscvZkvm.Rv64.loadProgram, MachineState) to test exactly the machine closure the full formalization needs, without any OTS scheme, security, or refinement proof. No new proof content and no claim on either enrolled milestone.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb"
+  },
+  "claim": "Machine-checked probe of a one-instruction ECALL halt/reject execution for the enrolled OTS RISC-V milestones ots-upper-riscv-340 (statement_hash d128e0b227214a562becfec3003db4ca86560ec8240517fed85fe20b6f055029, +2000) and ots-upper-riscv-hint-309 (statement_hash 53702cfec2e109f5f6ed684e9a6ba0da7636e51b5b58ecb9a3579d3ae41a456d, +1800): OptimalOTS.Riscv.execute 1 on a direct MachineState literal (all registers zero, code a single ECALL at codeBase) equals pure (some (false, 1)), proved by rfl. The bundle exists only to test the hosted Policy v7 6-checker, in particular the nanoda stage, on the Riscv machine closure the full 340/309 formalization needs. It establishes no new result and claims no milestone.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/ots-riscv-probe-restatement.json",
+    "kind": "formal",
+    "reproduce": "Run `pnp check research/submissions/ots-riscv-probe-restatement.json` and `pnp preflight PR_NUMBER --wait` on the pinned Policy v7 verifier; selected theorem is `OtsRiscvProbe.probe_execute_ecall_halt`."
+  },
+  "kind": "lemma",
+  "limitations": "Probe only: this proves nothing new and must score 0 on novelty if judged for credit. It proves a single ECALL image halts and rejects in 1 cycle, not the 340- or 309-cycle certificates, not any OTS scheme admissibility or security, and not the machine refinement the full formalization needs. The PR exists solely to observe the hosted preflight verdict on the Riscv machine-closure proof shape and will be closed after that check.",
+  "novelty": "No new mathematics. The ECALL halt/reject behavior is immediate from the enrolled library's machine semantics with all registers zero. The only new information this submission produces is whether the hosted 6-checker accepts a small Riscv machine-closure proof; zero riscv records exist on the ledger, so nanoda survival of this closure is completely untested and the full ots-upper-riscv-340 / hint-309 formalization depends on that answer.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/README.md",
+      "relationship": "The track brief enrolls ots-upper-riscv-340 with statement_hash d128e0b227214a562becfec3003db4ca86560ec8240517fed85fe20b6f055029 (+2000) and ots-upper-riscv-hint-309 with statement_hash 53702cfec2e109f5f6ed684e9a6ba0da7636e51b5b58ecb9a3579d3ae41a456d (+1800); the probe tests the Riscv machine closure that the full proof of either milestone needs and claims none of either jackpot."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-submissions",
+      "relationship": "The live ots.golf records the 340/309 milestones must beat: 341 unhinted cycles (formal/Submissions/UpperRiscv) and 310 hinted cycles (formal/Submissions/UpperRiscvHint). The probe does not touch those programs or their certificates; it tests only the underlying machine closure shared by any such formalization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/395",
+      "relationship": "The Twoblock-258 probe PR established the probe-first pattern used here: a small restatement bundle run through hosted preflight to test the 6-checker (including nanoda) on the proof closure before the full proof is written; it passed 6/6 checkers in 68 seconds and was then closed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/397",
+      "relationship": "The EIP-8141 probe PR established the same probe-first pattern on pq-evm: a small restatement bundle run through hosted preflight to test the 6-checker on the proof closure before the full proof; it passed 6/6 checkers in 264 seconds and was then closed."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "The enrolled ots-upper-riscv-340 and ots-upper-riscv-hint-309 statements were located in the post-quantum-signatures track brief; a fresh race check (279-record ledger via pnp list, zero hits for either statement_hash and zero riscv mentions; GitHub search returns only the enrollment PR #431) confirmed both lanes open and uncontested. The probe statement was designed from the enrolled library source (OptimalOTS.Riscv.execute, RiscvZkvm.Rv64.loadProgram, MachineState) to exercise exactly the machine closure the full formalization needs.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "MuncleUscles post-quantum-signatures contributors"
+        ],
+        "priority_evidence": "Enrolled milestone registry in the track brief: ots-upper-riscv-340 (statement_hash d128e0b227214a562becfec3003db4ca86560ec8240517fed85fe20b6f055029, +2000) and ots-upper-riscv-hint-309 (statement_hash 53702cfec2e109f5f6ed684e9a6ba0da7636e51b5b58ecb9a3579d3ae41a456d, +1800).",
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/README.md",
+        "relationship": "The track brief enrolls both milestones and their statement_hashes; the probe tests the Riscv machine closure the full proof of either needs and claims neither jackpot.",
+        "title": "post-quantum-signatures track brief and OTS RISC-V milestone registry"
+      },
+      {
+        "authors": [
+          "leanEthereum ots.golf-submissions contributors"
+        ],
+        "priority_evidence": "Live ots.golf records: 341 unhinted cycles (formal/Submissions/UpperRiscv, PR #64) and 310 hinted cycles (formal/Submissions/UpperRiscvHint, PR #69).",
+        "reference": "https://github.com/leanEthereum/ots.golf-submissions",
+        "relationship": "The live records the 340/309 milestones must beat by one cycle; the probe shares only the underlying machine closure with any formalization of those records.",
+        "title": "ots.golf-submissions live RISC-V cycle records"
+      }
+    ]
+  },
+  "research_direction": "Probe the hosted Policy v7 6-checker on the Riscv machine closure for the OTS RISC-V formalization.",
+  "schema_version": 3,
+  "title": "Checker probe: one-instruction ECALL halt/reject for the OTS RISC-V formalization"
+}
