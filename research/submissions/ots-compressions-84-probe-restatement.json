@@ -1,0 +1,63 @@
+{
+  "attribution": {
+    "contributions": "Restated a zero-query toy OracleAlgorithm scheme as a hosted-checker probe over the compressions closure: a scheme whose key generation, signing and verification make no oracle queries at all has verification cost 0, proved from the query-bound base case (OracleComp.isQueryBound_pure). The statement was designed from the enrolled ots-upper-compressions-84 library source (OptimalOTS.OracleAlgorithm.Scheme, OptimalOTS.CostAtMost, OracleComp.IsQueryBound) to test exactly the model closure the full formalization needs, without any OTS scheme, security, or graph proof. No new proof content and no claim on the enrolled milestone.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb"
+  },
+  "claim": "Machine-checked probe of a zero-query toy scheme verification cost for the enrolled OTS compressions milestone ots-upper-compressions-84 (statement_hash 92abcb4966d273fa448352124106abcafe1910e682b5fc713c51388032a4abc9, +2200): a toy OptimalOTS.OracleAlgorithm.Scheme making no oracle queries satisfies VerifyCostAtMost 0, proved via OracleComp.isQueryBound_pure. The bundle exists only to test the hosted Policy v7 6-checker, in particular the nanoda stage, on the OracleAlgorithm model closure the full 84-compression formalization needs; zero OracleAlgorithm records exist on the ledger, so nanoda survival of this closure is completely untested. It establishes no new result and claims no milestone.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/ots-compressions-84-probe-restatement.json",
+    "kind": "formal",
+    "reproduce": "Run `pnp check research/submissions/ots-compressions-84-probe-restatement.json` and `pnp preflight PR_NUMBER --wait` on the pinned Policy v7 verifier; selected theorem is `OtsCompressions84Probe.probe_toy_verify_cost_zero`."
+  },
+  "kind": "lemma",
+  "limitations": "Probe only: this proves nothing new and must score 0 on novelty if judged for credit. It proves a toy no-query scheme has verification cost 0, not the 84-compression certificate, not any OTS scheme admissibility or security, and not the graph construction the full formalization needs. The PR exists solely to observe the hosted preflight verdict on the OracleAlgorithm model-closure proof shape and will be closed after that check.",
+  "novelty": "No new mathematics. A zero-query scheme having verification cost 0 is immediate from the enrolled library's query-bound base case (OracleComp.isQueryBound_pure). The only new information this submission produces is whether the hosted 6-checker accepts a small OracleAlgorithm model-closure proof; zero OracleAlgorithm records exist on the ledger, so nanoda survival of this closure is completely untested and the full ots-upper-compressions-84 formalization depends on that answer.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/README.md",
+      "relationship": "The track brief enrolls ots-upper-compressions-84 with statement_hash 92abcb4966d273fa448352124106abcafe1910e682b5fc713c51388032a4abc9 (+2200); the probe tests the OracleAlgorithm model closure that the full proof of the milestone needs and claims none of the jackpot."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-submissions",
+      "relationship": "The live ots.golf record the 84 milestone must beat is 85 compressions; the local Candidate 88 construction (formal/Submissions/UpperCompressions) proves VerifyCostAtMost 88 and is unverified. The probe does not touch that construction or its certificate; it tests only the underlying model closure shared by any formalization of the record."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/471",
+      "relationship": "The OTS RISC-V probe PR established the probe-first pattern used here: a small restatement bundle run through hosted preflight to test the 6-checker (including nanoda) on the proof closure before the full proof is written; it passed 6/6 checkers in 31 seconds and was then closed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/395",
+      "relationship": "The Twoblock-258 probe PR established the same probe-first pattern on keccak-proving: a small restatement bundle run through hosted preflight to test the 6-checker on the proof closure before the full proof; it passed 6/6 checkers in 68 seconds and was then closed."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "The enrolled ots-upper-compressions-84 statement was located in the post-quantum-signatures track brief; a fresh race check (289-record ledger via pnp list, zero hits for the statement_hash and zero OracleAlgorithm/VerifyCostAtMost mentions; live README confirms the milestone Active) confirmed the lane open and uncontested. The probe statement was designed from the enrolled library source (OptimalOTS.OracleAlgorithm.Scheme, OptimalOTS.CostAtMost, OracleComp.IsQueryBound) to exercise exactly the model closure the full formalization needs.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "MuncleUscles post-quantum-signatures contributors"
+        ],
+        "priority_evidence": "Enrolled milestone registry in the track brief: ots-upper-compressions-84 (statement_hash 92abcb4966d273fa448352124106abcafe1910e682b5fc713c51388032a4abc9, +2200).",
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/README.md",
+        "relationship": "The track brief enrolls the milestone and its statement_hash; the probe tests the OracleAlgorithm model closure the full proof needs and claims none of the jackpot.",
+        "title": "post-quantum-signatures track brief and OTS compressions milestone registry"
+      },
+      {
+        "authors": [
+          "leanEthereum ots.golf-submissions contributors"
+        ],
+        "priority_evidence": "Live ots.golf record: 85 compressions; local Candidate 88 construction (formal/Submissions/UpperCompressions) proves VerifyCostAtMost 88 and is unverified.",
+        "reference": "https://github.com/leanEthereum/ots.golf-submissions",
+        "relationship": "The live record the 84 milestone must beat by one compression; the probe shares only the underlying model closure with any formalization of that record.",
+        "title": "ots.golf-submissions live compressions record and Candidate 88"
+      }
+    ]
+  },
+  "research_direction": "Probe the hosted Policy v7 6-checker on the OracleAlgorithm model closure for the OTS compressions-84 formalization.",
+  "schema_version": 3,
+  "title": "Checker probe: zero-query toy scheme verification cost for the OTS compressions-84 formalization"
+}

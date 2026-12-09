@@ -1,0 +1,9 @@
+{
+  "dependencies": [],
+  "imports": [
+    "OptimalOTS.OracleAlgorithm"
+  ],
+  "source": "namespace OtsCompressions84Probe\n\n/-- Checker probe: a toy OracleAlgorithm scheme whose key generation, signing and\nverification make no oracle queries at all has verification cost 0. This exercises\nthe exact closure the full `ots-upper-compressions-84` formalization needs\n(`OptimalOTS.OracleAlgorithm.Scheme`, `OptimalOTS.CostAtMost`,\n`OracleComp.IsQueryBound` — the same query-bound machinery the real construction's\n`wire_cost` proof uses) at the base case, without any OTS scheme, security, or\ngraph proof. It establishes no new result and claims no milestone. -/\nnoncomputable def toyScheme : OptimalOTS.OracleAlgorithm.Scheme where\n  SecretKey := Unit\n  keygen := pure ((0 : OptimalOTS.PublicKey), ())\n  sign := fun _ _ => pure (some [])\n  verify := fun _ _ _ => pure false\n\ntheorem probe_toy_verify_cost_zero :\n    toyScheme.VerifyCostAtMost 0 := by\n  intro pk m σ\n  exact OracleComp.isQueryBound_pure false 0 _ _\n\nend OtsCompressions84Probe\n",
+  "theorem": "OtsCompressions84Probe.probe_toy_verify_cost_zero",
+  "version": 2
+}
