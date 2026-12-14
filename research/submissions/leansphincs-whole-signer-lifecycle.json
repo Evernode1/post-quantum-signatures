@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact whole-signer lifecycle for pinned leanSPHINCS and leanXMSS: three-stage failure spectrum, success iff and field rigidity (formal)",
+  "claim": "Contribution.result is stated over the pinned leanVM@b813e679 leanSPHINCS and leanXMSS objects (imports Statement.LeanSphincs and Statement.LeanXmss), in the identity monad over an arbitrary permutation, with zero custom definitions in the statement and zero hypotheses. For every permutation, expanded key, secret key, message, top-tree levels, index, layer and signature it proves the complete whole-signer lifecycle of both schemes: (1) leanSPHINCS success iff: signWithExpandedKey returns a signature if and only if, with the public key and top levels from keygenInternal, the randomizer from prfMessage, the digest and index from messageDigest/digestIndex and the FORS key and opening from forsOpen at the digest leaves, the bottom layer signs the FORS key, the middle layer signs the bottom root and the top layer signs the middle root, the top root equals the public key root, the public seed is the expanded key's, and the signature fields are exactly that randomizer, opening and layerSignatures assembly; (2) exact three-stage failure spectrum: signing returns none if and only if the first failing stage is the bottom, middle or top layer, with the earlier stages' roots chained as in (1); (3) each signLayer succeeds if and only if its otsSign does, with counter, chain values, authentication path entries and root all read from the same levels (the supplied top levels at the top layer, the built tree levels below),; (4) leanXMSS signWithSchemeSeed succeeds if and only if its otsSign does, the signature carrying exactly the requested leaf index, the randomizer, the chain values and treePath.",
+  "novelty": "Credited neighbours cover other parts of the signers: #435 proves a returned signature verifies, #1189 characterizes the otsSignFrom retry search inside one layer, #959 counts keygen/sign permutation calls, #963 characterizes the signer's Merkle levels, #857 separates signer hash inputs, #508 separates addresses and index coordinates, and open #1321 factors the signer through a cached top tree for its cost saving; the pending hypertree-walk record characterizes the verifier's recursion. None states when the whole pinned signer succeeds or fails, at which of its three stages it first fails, or exactly which fields, roots and seed a returned signature must carry, for arbitrary permutations and untrusted expanded keys; this bundle closes that signer-side lifecycle gap for both schemes in both directions, with the top-root/public-seed rigidity and the exact first-failure spectrum as the sharp content. No theorem of any neighbour is imported or reused, so no dependency is declared.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/435",
+      "relationship": "Distinct leanSPHINCS correctness milestone: a returned signature verifies under keygen. This characterizes when the signer returns at all, its first-failure stage and its exact fields, without proving verification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1189",
+      "relationship": "Distinct signing-retry lifecycle for otsSignFrom inside one one-time signature. This lifts failure/success to the whole three-layer signer and to leanXMSS signWithSchemeSeed, with field and root rigidity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/959",
+      "relationship": "Distinct exact Keccak permutation counts for leanSPHINCS key generation and signing. This is the deterministic success/failure and field characterization, with no cost count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/963",
+      "relationship": "Distinct signer Merkle-level shape, padding and verifier fold bridge. This uses levels only as the signLayer path/root source inside the whole-signer lifecycle."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1321",
+      "relationship": "Open distinct top-tree cache factorization and exact cost saving for the pinned signer. This proves the success iff, three-stage failure spectrum and field rigidity for both schemes, with no cache or cost claim."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/857",
+      "relationship": "Distinct signer hash-input meeting matrix against addressed inputs. This characterizes signer outputs and failure stages; input separation enters only as key-derivation/framed-message injectivity at exact lengths."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1330",
+      "relationship": "Distinct pending verifier hypertree-walk lifecycle (layer-count spectrum and acceptance iff). This is the signer side: signLayer/signWithExpandedKey success, failure and returned fields."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/508",
+      "relationship": "Distinct ADRS injectivity, hypertree coordinate bijection and domain separation. This characterizes the signers' deterministic lifecycle over arbitrary permutations and keys."
+    }
+  ],
+  "research_direction": "Hash-based signatures: exact whole-signer lifecycle of pinned leanSPHINCS and leanXMSS - failure spectrum, success iff, field rigidity",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/tree/b813e6792/formal/Statement",
+        "title": "leanVM Statement: LeanSphincs, LeanXmss, HashSignatures (pinned b813e679)",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Defines signWithExpandedKey, signLayer, keygenInternal, prfMessage, messageDigest, forsOpen, layerSignatures, signFields, sign, keygen, keyDerivationInput, framedMessage and leanXMSS signWithSchemeSeed, otsSign, treePath that the theorem characterizes; Policy v7 pins LeanVM@b813e679 for this track.",
+        "priority_evidence": "Credited and open neighbours #435, #1189, #959, #963, #857, #508 and #1321 prove correctness, retry, counts, levels, input separation, addresses and cache cost, leaving the whole-signer success/failure spectrum and field rigidity unstated."
+      }
+    ],
+    "discovery_basis": "Exact whole-signer lifecycle analysis of the pinned leanSPHINCS and leanXMSS signers: three-stage failure spectrum, success iff characterization and field rigidity, distinct from the credited signing-retry lifecycle and the leanSPHINCS correctness milestone."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-whole-signer-lifecycle.json",
+    "reproduce": "pnp preflight on the PR (hosted 6-checker, Policy v7) before signing; locally the artifact source with imports Statement.LeanSphincs and Statement.LeanXmss compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true against LeanVM@b813e679 modules, canonical statement size estimated 22,500 of 32,768 bytes after trimming peripheral conjuncts with zero custom definitions in the statement, axioms exactly propext, Classical.choice and Quot.sound, no sorry or native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: credited-record and duplication checks, pinned-module inspection, and authoring of the Lean whole-signer lifecycle proof."
+  },
+  "limitations": "Scope boundary: the lifecycle quantifies over every permutation, expanded and secret key, message, top-tree levels, index, layer and signature of the pinned schemes in the identity monad; it is the exact deterministic account of when each signer succeeds, where it first fails and which fields it returns, and the verification, retry-count, cost and security consequences are those of the records that cite it."
+}
