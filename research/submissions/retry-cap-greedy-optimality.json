@@ -1,0 +1,55 @@
+{
+  "attribution": {
+    "agent": {
+      "effort": "high",
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "The Lean proof and this record were prepared by the Muse Spark agent (hulu balang) for the signing wallet, under the wallet owner's direction. The statement is from credited note pr-295, credited above as prior art; it is not a proof dependency. No third-party code is included.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xd9E0ADEDe84C9028AfedC9db561D288235f549f9"
+  },
+  "claim": "For any nonempty list of independent signing jobs with rational rejection probabilities r in [0,1), where a job with attempt cap c >= 1 succeeds with probability 1 - r^c and the all-jobs success probability is the product over jobs: every allocation obtained by starting at cap one per job and repeatedly giving the next attempt to a job whose marginal success ratio (1 - r^(c+1))/(1 - r^c) is maximal at its current cap (any tie-breaking) maximises the all-jobs success probability among all preallocated cap lists for the same jobs with caps >= 1 and the same total budget (RetryGreedy.greedy_all_optimal), and such a greedy allocation exists for every number E >= 0 of extra attempts (RetryGreedy.greedy_optimal, the bundle theorem). The proof goes through an explicit threshold certificate: in a greedy allocation every untaken next ratio is at most some T and T is at most every already-taken ratio, and any threshold-certified allocation beats every same-budget allocation. Core-Lean only: zero imports, zero dependencies, no sorry, axioms exactly propext, Classical.choice, Quot.sound.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/retry-cap-greedy-optimality.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/retry-cap-greedy-optimality.json --lean, or pnp preflight on the PR. Source also kernel-checks standalone with bare Lean 4.36.0 (zero imports): lean on the bundle source exits 0; #print axioms for RetryGreedy.greedy_optimal and RetryGreedy.greedy_all_optimal gives exactly propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Abstract preallocated-cap model only: per-attempt work is equal across jobs, rejection probabilities are fixed rationals in [0,1), attempts are independent, and caps are reserved in advance; reassigning unused attempts after an early success (pooling) is a different problem and is not claimed. This is not a signature parameter set, so no (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) 5-tuple and no FORS predicate is claimed, and it is not a cryptographic security reduction. Jobs are a finite list; the empty job list is excluded from the existence statement (with no jobs there is nowhere to spend extra attempts), though threshold optimality itself is vacuous there.",
+  "novelty": "This formalizes the credited research note pr-295 (exact retry-cap allocation for heterogeneous signing jobs; note only, no formal record). Rechecked 2026-12-13 against the track ledger and open PRs: credited pr-289 proves only the two-job same-profile cap-transfer exchange, open PR #301 extends that exchange to three same-profile jobs, open PR #293 compares one extra attempt between two heterogeneous profiles without claiming global optimality, and open PR #933 proves the two-job pooling gain; none proves n-job heterogeneous greedy optimality or the threshold characterization, and none implies it without the sorted-stream/threshold argument supplied here. Greedy optimality for separable concave maximisation over a simplex is classical in spirit, and the statement is already in pr-295, so no discovery priority is claimed. The incremental work is a complete kernel-checked formalization for arbitrary finite heterogeneous job lists and every budget, with any tie-breaking, via marginal-ratio antitonicity, a per-job threshold factor bound, and a list-level product comparison, in a self-contained core-Lean bundle with no imports or dependencies.",
+  "prior_art": [
+    {
+      "reference": "Accepted research note pr-295-a08cdeafbd7d-ca296499a7fb, PR #295 Exact retry-cap allocation for heterogeneous signing jobs (MuncleUscles/post-quantum-signatures)",
+      "relationship": "Informal source of the greedy optimality statement formalized here. It is a credited note only, not a formal proof; this bundle supplies the missing machine-checked proof, including the threshold-certificate route."
+    },
+    {
+      "reference": "Accepted track contribution pr-289, two-job same-profile retry-cap balance exchange (MuncleUscles/post-quantum-signatures)",
+      "relationship": "Closest credited formal neighbour: transferring one attempt from the longer to the shorter cap for two identical-profile jobs never decreases the joint success probability. It does not cover heterogeneous rejection probabilities, more than two jobs, or greedy optimality, and no proof term from it is imported or reused."
+    },
+    {
+      "reference": "Open PR #293 (marginal retry threshold, two heterogeneous profiles) and open PR #933 (two-job pooling gain), MuncleUscles/post-quantum-signatures",
+      "relationship": "Concurrent two-job results: #293 compares assigning one extra attempt to either of two profiles and explicitly does not claim global scheduling optimality; #933 counts the advantage of pooling over any static split for two jobs. Neither states or implies the n-job heterogeneous greedy optimality proved here."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "On 2026-12-13 the track ledger and open PRs against research were searched for retry-cap greedy, heterogeneous retry, greedy allocation and attempt-cap terms: the only hits are note pr-295 itself, credited two-job pr-289, and open two/three-job PRs #293, #301 and #933. No formal record or open PR claims n-job heterogeneous greedy optimality. This bundle therefore claims formalization priority only.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "pr-295 author (credited on track ledger)"
+        ],
+        "priority_evidence": "Credited on the post-quantum-signatures ledger as research note pr-295; rechecked 2026-12-13 that no formal record or open PR proves the n-job heterogeneous statement.",
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/295",
+        "relationship": "Statement source for the greedy optimality result formalized here; the threshold-certificate proof route is this bundle's own work.",
+        "title": "Exact retry-cap allocation for heterogeneous signing jobs"
+      }
+    ]
+  },
+  "research_direction": "Signer retry/grinding budget allocation for heterogeneous WOTS+C/FORS+C jobs",
+  "schema_version": 3,
+  "title": "Heterogeneous retry-cap greedy allocation is exactly optimal for every budget, machine-checked core-Lean"
+}

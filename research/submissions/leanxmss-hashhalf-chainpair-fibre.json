@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact leanXMSS hashHalfForChain and chainPair fibre law",
+  "claim": "For the pinned leanXMSS definitions, hashHalfForChain reads its chain index only mod 2: even indices take truncateHash (the low 128 bits of a 256-bit hash output) and odd indices take upperHalfOfHash (the high 128 bits). The two halves reconstruct the full output exactly, o.toNat = (hashHalfForChain 0 o).toNat + (hashHalfForChain 1 o).toNat * 2^128, equality of both halves is equivalent to equality of the outputs, and equality at any single index i is equivalent to equality of the corresponding half, selected by the parity of i. The chainPair fibres are exactly the pairs {2t, 2t+1} for t < 32: chainPair a = chainPair b iff a.val / 2 = b.val / 2, and both 2t and 2t+1 map to t. No hypotheses are assumed. Together this is the exact characterisation of how one thPair hash output seeds exactly two of the 64 WOTS+C chains, split bijectively with no overlap, no loss, and no hidden sharing.",
+  "novelty": "First exact fibre and reconstruction law for the pinned hashHalfForChain, upperHalfOfHash, and chainPair seed derivation. The three function names occur in zero credited submission or artifact records in a full-text scan of the credited corpus (399 submissions and 340 artifacts, plus the 70 records credited since, re-scanned in full before submission), zero open pull request titles, and zero issue-search hits. Credited leanXMSS correctness and the walkChain overshoot law do not mention the seed-splitting functions and do not imply the fibre or reconstruction laws. No parameter is incremented and no credited family is split.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Pins chainPair, upperHalfOfHash, and hashHalfForChain and their sole use in otsSecrets, unchanged. No upstream theorem about these functions at this pin."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/HashSignatures.lean",
+      "relationship": "Pins digestBits = 128, Digest, HashOutput, and truncateHash, whose low-half semantics the reconstruction law uses unchanged."
+    },
+    {
+      "reference": "post-quantum-signatures credited submission lv-xmss-correctness",
+      "relationship": "Sign/verify correctness of leanXMSS; it does not mention the seed-splitting functions and does not imply the fibre or reconstruction laws."
+    },
+    {
+      "reference": "post-quantum-signatures credited submission pinned-leanxmss-walkchain-overshoot-collapse-3-4",
+      "relationship": "Exact walkChain overshoot law for chain walking; a different function family from chain-seed derivation."
+    }
+  ],
+  "research_direction": "leanXMSS WOTS+C chain-seed derivation: exact hash-splitting fibres, reconstruction, and one-time-key seed accounting.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "leanXMSS chainPair, upperHalfOfHash, hashHalfForChain",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Imported definitions supply the reference semantics used unchanged in the theorem.",
+        "priority_evidence": "Pinned upstream definitions predate this proof."
+      }
+    ],
+    "discovery_basis": "Reviewed the pinned LeanXmss and HashSignatures definitions. Full-text scan of 399 credited submissions and 340 artifacts found zero occurrences of hashHalfForChain, chainPair, or upperHalfOfHash; the 70 records credited since (434 submissions and 375 artifacts on live research) were re-scanned in full with zero hits. Fresh open pull request sweep (352 open) and issue search found no competing result."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-hashhalf-chainpair-fibre.json",
+    "reproduce": "Run the official hosted six-checker preflight. Selected theorem: Contribution.result, importing Statement.LeanXmss."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "workflow": "Proved the exact fibre law and checked the proof in Lean 4.36.0."
+    },
+    "contributions": "Original Lean proof over the unchanged pinned leanXMSS definitions, prepared with AI assistance. Statement and proof are original to this submission."
+  },
+  "limitations": "Exact characterisation of the pinned leanXMSS seed derivation only. It does not prove unforgeability, a ROM/QROM bound, sign/verify correctness, or any cost or size floor, and it makes no defect claim about the scheme. Out-of-envelope indices alias by parity exactly as stated; ChainIndex itself remains Fin 64."
+}

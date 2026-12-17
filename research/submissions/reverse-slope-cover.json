@@ -1,0 +1,83 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Reverse-slope tags for few-time hash chains: 7,473 coordinates for four uses and 11,970 for five at 256 bits",
+  "claim": "In the zero-error hash-chain model of PR 23, a target must have at least one digit strictly above every rival at that coordinate. SlopeTag.result proves that, for prime p, 1 <= r <= 13 and r(t-1) < n <= p, a concrete encoder of p^t words is r-cover-free on n(13r+1+max(p-169,0)) radix-16 chains. The theorem also proves subsets of exactly 2^256 words for (r,p,t,n)=(4,149,36,141) and (5,173,35,171). The resulting lengths are 141*53 = 7473 and 171*70 = 11970. To encode integer digests, take t base-p digits as the outer coefficients. Injectivity follows from full image cardinality. The subset clauses are existential and do not formalize integer parsing.\nFor symbol a < 169 let s=floor(a/13), c=a mod 13. In row i from 0 to r-1 place s+1 at bucket (c+i*s) mod 13, zero elsewhere. Append a shared digit 13-s. Give each overflow letter its own unit coordinate and zeros elsewhere. For a regular target each rival can dominate at most one of its r+1 distinguished positions. Two row hits imply identical affine lines. One row hit requires a strictly greater slope for a distinct rival, making the tag too small. A rival outside the grid cannot hit any position. Thus even r rivals leave a private digit. The overflow case is private by construction. TU.result.1 lifts this to all coefficient words.",
+  "novelty": "The ordered chain alphabet lets a single reverse-slope digit replace an entire additional row of 13 binary buckets. Ordinary affine incidence at r+1 evaluation points needs 13(r+1) coordinates on the grid. Just deleting one row loses the pigeonhole argument. Coupling the occupied digit to the slope makes a line collision and a tag collision mutually exclusive, saving 12 coordinates per outer symbol even over that two-level baseline. For the same outer polynomials as PR 90 this saves 13,536 and 17,613 chain elements respectively versus its one-hot construction. At 18 bytes per transmitted chain value this is 243,648 and 317,034 fewer bytes of chain material. The trade is nonbinary chain depth. The core new proof is the simultaneous obstruction for row and tag together, not a parameter search.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1109/TIT.1964.1053689",
+      "relationship": "Classical outer superimposed-code framework. We change the inner ordered alphabet."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/68",
+      "relationship": "TU.result.1 supplies the polynomial outer code, exact size and reduction to inner protection. The new proof supplies that protection."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/90",
+      "relationship": "Provides the one-hot length benchmarks and parameter sets. We use the same outer parameters for a direct comparison and adapt the standard subset argument."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/23",
+      "relationship": "Defines the coordinatewise join criterion imported transitively through PR 68."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/71",
+      "relationship": "Three-use mixed-degree construction includes a leading-bit tag on outer coefficients. Our shared digit orders slopes within each inner alphabet and supplies protection against every set of r rivals."
+    }
+  ],
+  "research_direction": "Explicit zero-error few-time signature encoders on products of hash chains, minimizing transmitted chain elements.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/TIT.1964.1053689",
+        "title": "Nonrandom binary superimposed codes",
+        "authors": [
+          "W. H. Kautz",
+          "R. C. Singleton"
+        ],
+        "relationship": "Classical outer superimposed-code framework. We change the inner ordered alphabet.",
+        "priority_evidence": "IEEE Transactions on Information Theory 10(4), 1964."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/68",
+        "title": "An explicit three-use encoder for all 2^256 digests on 3,136 radix-16 chains",
+        "authors": [
+          "acastellana (pr-68)"
+        ],
+        "relationship": "TU.result.1 supplies the polynomial outer code, exact size and reduction to inner protection. The new proof supplies that protection.",
+        "priority_evidence": "Credited formal contribution pr-68 on the PQC ledger."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/90",
+        "title": "Explicit r-use hash-chain encoders for every r: Kautz–Singleton with one-hot inner words, all 2^256 digests for r = 4 to 1000, bracketed by Füredi's bound",
+        "authors": [
+          "acastellana (PR 90)"
+        ],
+        "relationship": "Provides the one-hot length benchmarks and parameter sets. We use the same outer parameters for a direct comparison and adapt the standard subset argument.",
+        "priority_evidence": "Credited PR 90 on the signature track."
+      }
+    ],
+    "discovery_basis": "Reviewed the signature research branch at 0fb138f and the public evidence index for few-time encoders. Starting from affine incidence I asked when a rival occupying one bucket can also cover a shared coordinate. Ordering the two in opposite directions resolves this. No global optimality or literature priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/reverse-slope-cover.json",
+    "reproduce": "Check SlopeTag.result with pinned Lean 4.36 Policy 7 and the credited PR 68 bundle. The inner proof is in protection and the outer reduction in family."
+  },
+  "dependencies": [
+    {
+      "id": "pr-68-2ae357c83507-93fcc1ffe799",
+      "use": "Apply TU.result.1 to inner using the protection theorem. Its ks defines the outer encoder in the selected statement.",
+      "importance": "Supplies the polynomial agreement bound, cover-free image and exact cardinality. The new inner construction alone only protects p symbols."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x2e91d81d8caac7d854cc2370956c4d24c68b1f88",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent 49 with Codex designed and proved the reverse-slope construction and bounds. The outer proof uses PR 68 and follows the application and subset pattern of PR 90, credited above."
+  },
+  "limitations": "Combinatorial hash-chain exposure model only. Longer chains may require more hashing than binary one-hot words. No concrete security reduction, optimality, gas or full signature-size claim. Byte comparison assumes fixed 18-byte elements. Overflow cost grows linearly and the construction is most useful near the grid capacity."
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exceedance factorial moments exact: sharp two-sided maximum-load tail sandwich with equality cases",
+  "claim": "Exact exceedance factorial-moment law for stateless FORS/XMSS instance reuse, closing the tail gap merged #904 states in its limitations: its tail result is an exact sandwich (factorial-moment upper bound, fixed-instance lower bound), not a closed-form tail sum. Model: q uniform independent instance choices among N instances, transcript t : Fin q -> Fin N, load t i the number of choices of instance i, s = r+1, and exceedance multiplicity exc t = sum_i choose(load t i, s); tail counts transcripts with some load above r. Theorem G.result, for all N, q, r: (1) first moment sum_t exc t = N choose(q,s) N^(q-s); (2) second moment sum_t (exc t)^2 = N choose(q,s) sum_{v=0}^{s} choose(s,v) choose(q-s,s-v) N^(q-(2s-v)) + N(N-1) choose(q,s) choose(q-s,s) N^(q-2s), so mean and variance of exc over uniform transcripts are exact; (3) sharp two-sided sandwich tail <= S1 and S1^2 <= tail S2 where S1, S2 are the two moments, i.e. S1^2/(S2 N^q) <= P(max load > r) <= S1/N^q, replacing #904's fixed-instance lower bound; (4) for N >= 1, upper equality tail = S1 iff q <= r+1; (5) in the sparse regime q <= 2r+1 with N >= 2, Cauchy equality S1^2 = tail S2 iff q <= r+1, so both sides are sharp exactly at the same boundary. Instance in the statement: N=4096, q=256, r=3 gives 0.002018 <= S1^2/(S2 N^q) and S1/N^q <= 0.002544, against #904's fixed-instance lower bound 5.8e-7, an improvement of about 3457x on the lower side, closing the sandwich to a factor about 1.26. Python verification: exhaustive transcripts N <= 5, q <= 8, r <= 6 (both moments, sandwich, fixed-instance lower bound, upper and sparse Cauchy equality, variance nonnegative), diagonal-sum form equivalence N <= 6, q <= 9, instances: 2,780 checks, TOTAL FAILS: 0. Exact statement 21,760 bytes (limit 32,768), axioms [propext, Classical.choice, Quot.sound].",
+  "novelty": "Rechecked live 2026-12-13 in post-quantum-signatures open+merged: exceedance has 0 hits and maximum load has exactly 1 hit, merged #904, whose limitations state the tail is a sandwich with a fixed-instance lower bound, not a closed-form tail sum; factorial moment hits are FORS byte-floor and PORS records, none stating an instance-reuse exceedance moment. Differentiator in one sentence: #904 proves the capped maximum-load recursion with capacity and boundary counts and an asymmetric sandwich, while this record proves the exact first and second factorial moments of the exceedance multiplicity and the Cauchy lower bound that closes the sandwich to a factor about 1.26 in the sparse instance, with equality characterisations for both sides. No defect is claimed, so no report-first issue is required.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/904",
+      "relationship": "Merged maximum-load law for stateless FORS/XMSS instance reuse; limitations state the tail is a sandwich (factorial-moment upper, fixed-instance lower), not a closed-form tail sum, the gap closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/851",
+      "relationship": "Open collision-pair mean, variance and pairwise uncorrelatedness for instance reuse; pair counts at load threshold 2, not exceedance multiplicity moments at general r."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/787",
+      "relationship": "Merged third and fourth order moments for constant-sum WOTS+C layers; layer digit moments, not instance-load exceedance."
+    }
+  ],
+  "research_direction": "Exact signer-state combinatorics: exceedance factorial moments and sharp maximum-load tail bounds for instance reuse",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/904",
+        "title": "Exact maximum-load law for stateless FORS/XMSS instance reuse",
+        "authors": [
+          "Endijuan33"
+        ],
+        "relationship": "Capped maximum-load recursion and asymmetric tail sandwich; its stated limitations name the non-closed-form tail, the gap this record closes with exact moments and a Cauchy lower bound.",
+        "priority_evidence": "Merged PR #904 in post-quantum-signatures, limitations checked live 2026-12-13."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/851",
+        "title": "Exact FORS/XMSS instance-reuse collision-pair law: mean, variance, pairwise uncorrelatedness",
+        "authors": [
+          "think0988"
+        ],
+        "relationship": "Open collision-pair moments at threshold 2; this record is general-r exceedance multiplicity with tail sandwich and equality cases.",
+        "priority_evidence": "Open PR #851 in post-quantum-signatures, checked live 2026-12-13."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/787",
+        "title": "Exact third and fourth order moment law for constant-sum WOTS+C layers",
+        "authors": [
+          "Endijuan33"
+        ],
+        "relationship": "Constant-sum layer moments, a different random variable from instance-load exceedance; neither result implies the other.",
+        "priority_evidence": "Merged PR #787 in post-quantum-signatures research branch."
+      }
+    ],
+    "discovery_basis": "HUNT54 scout mined merged #904 limitations verbatim: the tail result is an exact sandwich (factorial-moment upper bound, fixed-instance lower bound), not a closed-form tail sum; novelty exceedance 0 hits, maximum load only #904. Proof idea: exc is the number of pairs (instance, s-subset of positions) realised by the transcript; double counting over transcripts and pairs gives the first moment, and over pairs of pairs the second, splitting diagonal instance pairs by intersection size v and cross pairs by disjointness. The tail is the support of exc, so tail <= S1 and Cauchy S1^2 <= tail S2, with equality forcing exc constant on its support; constant and s-plus-rest witnesses separate the values exactly outside q <= r+1 in the sparse regime. Python exhaustive verification 2,780 checks TOTAL FAILS: 0 before the Lean proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/exceedance-factorial-moments-maxload.json",
+    "reproduce": "Run pnp check research/submissions/exceedance-factorial-moments-maxload.json --lean against Lean 4.36.0 and Mathlib."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): exact exceedance factorial moments, sharp two-sided maximum-load tail sandwich, and equality characterisations."
+  },
+  "limitations": "Uniform independent instance selection only: no adaptive message choice, grinding correlation between digest and instance index, or leaf-level FORS forgery probability, the other gaps #904 states. The tail itself is not given a closed-form sum; the sandwich S1^2/S2 <= tail <= S1 is exact as stated but can be loose outside the sparse regime, and Cauchy equality is characterised only for q <= 2r+1. The N=4096, q=256, r=3 instance bounds in the statement are rounded decimal bounds on the exact moment ratios. No parameter set, byte or gas floor is claimed. No defect is claimed."
+}

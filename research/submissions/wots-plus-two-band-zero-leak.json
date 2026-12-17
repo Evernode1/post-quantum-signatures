@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Two-band WOTS+ zero-unseen-exposure past the radix barrier: 2w-2 reused signatures expose zero unseen messages (30-time SLH-DSA)",
+  "claim": "Breaks the r <= w barrier of credited PR #335 (whose limitations explicitly leave r > w undetermined) for RFC 8391 / FIPS 205 base-w checksum WOTS+, in the identical exposure model, proved constructively in zero-import Lean 4.36 (WotsPlusTwoBandZeroLeak.result, axioms [propext, Quot.sound]). The new object is a TWO-BAND family of 2w-2 pairwise distinct valid messages: band A (k < w-1) is (k, w-1-k, w-1, ..., w-1) with first-two digit sum w-1 and checksum C = w-1; band B (1 <= a <= w-1) is (a, w-a, w-1, ..., w-1) with first-two digit sum w and checksum C = w-2. The two adjacent checksum layers keep checksum digit 0 in {w-2, w-1}, and truncating the two ends ((w-1,0,...) and (0,w,...) omitted) keeps coordinate 1 of every signed message at least 1. That coordinate-1 barrier is exactly what kills every carry-wrapped candidate: an exposed z has tail w-1, z 1 >= 1, and checksum digit 0 at least w-2, forcing z 0 + z 1 = w-1 or w (below w-1 the checksum carries past w and digit 0 wraps to at most w-3; above w the checksum itself is at most w-3), so z is one of the signed messages. Hence for every w >= 2, l1 >= 2, l2 >= 1: ExposedR w l1 l2 (2w-2) (twoBandMsg w) z iff z agrees with some signed message on all l1 positions, i.e. min_{|S| = 2w-2} |Exp(S)| = 2w-2 with ZERO unseen messages. FIPS 205 SLH-DSA specialization (w=16, l1=32, l2=3): 30 distinct signatures on one WOTS+ key expose zero unseen messages, against the credited 16-time bound. No sharpness at 2w-2 is claimed, and no SPHINCS- parameter tuple or cost/gas formula is proposed.",
+  "novelty": "First zero-unseen-exposure result past the radix: credited PR #335 proves min |Exp_r| = r only for r <= w via a single anti-diagonal band and explicitly does not determine r > w; merged PR #341 shows the 3-coordinate constant-checksum simplex leaks a carry-wrap forgery at C = 2w-1. This bundle introduces a qualitatively different two-band construction (two adjacent checksum layers C = w-1 and C = w-2 with truncated ends) whose coordinate-1 barrier plus digit-0 barrier jointly exclude all carry-wrapped candidates, reaching r = 2w-2 (30 for SLH-DSA w=16, nearly double the credited 16). It is not a parameter instalment of the anti-diagonal family: that family has only w members and cannot be extended past r = w, and the second band lives on a different checksum layer. Verified locally in zero-import Lean 4.36.0 (axioms [propext, Quot.sound]); construction also brute-force checked for w = 2..16, l1 = 2,3, l2 = 1,2,3.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/335",
+      "relationship": "Credited universal r <= w anti-diagonal zero-leak theorem (min |Exp_r| = r, 16-time SLH-DSA); its limitations explicitly leave r > w undetermined. This bundle uses the identical ExposedR model and breaks that barrier with a two-band family reaching r = 2w-2 (30-time SLH-DSA)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/341",
+      "relationship": "Merged exact 3-signature constant-checksum simplex exposure with C = 2w-1 carry-wrap forgery barrier; shows single-layer families leak via carry wrap. The two-band construction here avoids that leak by pairing adjacent checksum layers and truncating the ends so coordinate 1 >= 1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/326",
+      "relationship": "Merged r = 2 minimum-exposure formalization generalized by PR #335; background only."
+    }
+  ],
+  "research_direction": "Determine WOTS+ minimum r-time exposure past the radix barrier r <= w left open by credited PR #335.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/335",
+        "title": "Universal r-time WOTS+ zero-unseen-exposure theorem (min |Exp_r| = r for all r <= w, SLH-DSA r = 16)",
+        "authors": [
+          "wallechj"
+        ],
+        "relationship": "Credited r <= w anti-diagonal theorem and exposure model extended here past the radix with a two-band construction.",
+        "priority_evidence": "Merged into MuncleUscles/post-quantum-signatures research branch on 2026-12-07 before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/341",
+        "title": "Exact 3-signature WOTS+ constant-checksum simplex exposure and C = 2w - 1 carry-wrap forgery barrier",
+        "authors": [
+          "wallechj"
+        ],
+        "relationship": "Merged carry-wrap leak characterization for single-layer families; the barrier analysis here is dual to it.",
+        "priority_evidence": "Merged into MuncleUscles/post-quantum-signatures research branch on 2026-12-07 before this submission."
+      }
+    ],
+    "discovery_basis": "On 2026-12-13 the contributor's agent searched post-quantum-signatures PRs (open and merged) for zero-leak, zero-unseen, r-time exposure and 2w: the only hits are credited PR #335 (r <= w) and merged PR #341 (3-signature simplex carry-wrap); no open or merged PR claims zero-unseen exposure for any r > w, and the slug wots-plus-two-band-zero-leak is unused on the research branch. The two-band family was derived by the agent from the digit-0 barrier analysis and brute-force verified for w = 2..16 before formalizing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wots-plus-two-band-zero-leak.json",
+    "reproduce": "Run `pnp check research/submissions/wots-plus-two-band-zero-leak.json` or `lean --trust=0` on the extracted Lean source; selected theorem is `WotsPlusTwoBandZeroLeak.result` with axioms `[propext, Quot.sound]`."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfe46DAC4645dBd297474A2E2ceAb2ae09c956911",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Own and new: the two-band family construction, the coordinate-1 + digit-0 barrier argument, and the WotsPlusTwoBandZeroLeak.result statement and proof in zero-import Lean 4.36. Reused model definitions (sumDigits, ValidMsg, checksum, csumDigit, ExposedR) follow credited PR #335 so the result is stated in the identical exposure model; no dependency bundle is cited."
+  },
+  "limitations": "Proves deterministic minimum (2w-2)-time exposure with zero unseen messages for the explicit two-band family on RFC 8391 / FIPS 205 checksum WOTS+. Does not claim sharpness at 2w-2 (larger zero-leak families may exist for some parameters), does not determine exact minimum exposure for r > 2w-2, and does not analyze average-case random-digest reuse probabilities or hash-function preimage hardness beyond chain-index domination."
+}

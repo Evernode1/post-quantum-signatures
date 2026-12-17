@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "d-ary leaf-order minimum exact: all-orders fresh-sibling bound and equality-case single-run characterisation",
+  "claim": "Exact all-orders minimum for fresh-sibling cost in a perfect d-ary Merkle tree, closing both limitations merged #885 states explicitly: the d-ary generalisation is not proved there, and no equality-case characterisation of all optimal orders is proved. For arity d >= 2 and height h >= 1, stepCost d h i j sums over levels l < h the fresh sibling nodes when moving from leaf i to leaf j: 0 if the level-l blocks i/d^l and j/d^l agree, 1 if they differ inside one parent block, and d-1 if the parent blocks also differ. Theorem G.result: (1) every list visiting every leaf below d^h at least once, repeats and extra entries allowed, has total cost with total + (d-1)*h + 2 >= 2*d^h, i.e. total >= 2*d^h - (d-1)*h - 2; (2) sequential order 0,1,...,d^h-1 attains the bound exactly; (3) equality case: a visiting list is optimal iff at every level l < h its block-label sequence i/d^l changes exactly d^(h-l)-1 times, i.e. every level-l block is visited in a single contiguous run. This recovers #885 at d=2 and matches the sequential total 2*d^h-(d-1)*h-2 of #487 while comparing all orders. Python verification: exhaustive permutations (2,1),(2,2),(2,3),(3,2) minimum, equality iff single-run, optimal set exactly the recursive child-block permutations with counts 2, 8, 128, 1296; repeat lists length 4..7 over 4 leaves; sequential d<=7,h<=6; random and recursive-sample orders (3,3),(4,2),(2,5),(5,2): 850,356 checks, TOTAL FAILS: 0. Exact statement 10,616 bytes (limit 32,768), axioms [propext, Classical.choice, Quot.sound].",
+  "novelty": "Rechecked live 2026-12-13 in post-quantum-signatures open+merged: visiting order and d-ary leaf order hit only merged #885, whose limitations state verbatim that the d-ary generalisation is not proved and no equality-case characterisation of all optimal orders is proved; equality-case optimal has 0 hits. Differentiator in one sentence: #885 proves the binary all-orders minimum with sequential attainment only and #487 analyses the d-ary sequential order only, while this record proves the d-ary all-orders fresh-sibling minimum for every visiting list together with the exact equality condition (single contiguous run of every block at every level), which neither prior record states. No defect is claimed, so no report-first issue is required.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/885",
+      "relationship": "Merged binary all-orders leaf-order minimum; limitations explicitly state the d-ary generalisation and equality-case characterisation are not proved, the two gaps closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/487",
+      "relationship": "Merged d-ary sequential per-step sibling refresh law with sequential total 2*d^h-(d-1)*h-2; never compares other visiting orders."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/825",
+      "relationship": "Merged authentication-path optimality of tree shape/profile (Kraft defect); different optimisation variable from visiting order."
+    }
+  ],
+  "research_direction": "Exact signer-state combinatorics: optimal leaf visiting order for d-ary Merkle authentication-path updates",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/885",
+        "title": "Exact optimality of sequential leaf order for Merkle authentication-path updates",
+        "authors": [
+          "fkhmstr"
+        ],
+        "relationship": "Binary all-orders minimum; its stated limitations are the d-ary and equality-case gaps this record closes.",
+        "priority_evidence": "Merged PR #885 in post-quantum-signatures, limitations checked live 2026-12-13."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/487",
+        "title": "Exact Per-Step Sibling Refresh Law, Universal < 2 Amortized Sequential XMSS Cost, and Batch-Equivalence Theorem for d-ary Merkle Trees",
+        "authors": [
+          "hrishikeshio"
+        ],
+        "relationship": "d-ary sequential fresh-sibling cost model and sequential total; this record proves no visiting order beats it and characterises equality.",
+        "priority_evidence": "Merged PR #487 in post-quantum-signatures research branch."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/825",
+        "title": "Exact authentication-path optimality for generalized XMSS/FORS Merkle trees: Kraft defect identity, balanced-profile uniqueness, and the leaf-truncation saving cap",
+        "authors": [
+          "Endijuan33"
+        ],
+        "relationship": "Tree-shape/profile optimality, not visiting-order optimality; neither result implies the other.",
+        "priority_evidence": "Merged PR #825 in post-quantum-signatures research branch."
+      }
+    ],
+    "discovery_basis": "HUNT52 scout mined merged #885 limitations verbatim: the d-ary generalisation is not proved, and no equality-case characterisation of all optimal orders is proved. Layer decomposition: fresh cost at level l equals the block-label change indicator plus (d-2) times the parent-block change indicator, so each level contributes at least (d^(h-l)-1)+(d-2)(d^(h-l-1)-1) over any visiting list, summing to 2*d^h-(d-1)*h-2, with equality iff every level changes the minimum number of times. Python exhaustive and random verification 850,356 checks TOTAL FAILS: 0 before the Lean proof, including optimal set equals recursive child-block permutations in the exhaustive cases. Novelty rechecked live 2026-12-13: visiting order only #885, equality-case optimal 0 hits."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/dary-leaf-order-minimum-equality.json",
+    "reproduce": "Run pnp check research/submissions/dary-leaf-order-minimum-equality.json --lean against Lean 4.36.0 and Mathlib."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): d-ary all-orders fresh-sibling minimum, sequential attainment, and equality-case single-run characterisation."
+  },
+  "limitations": "Perfect d-ary trees and fresh-sibling node count only; hash recomputation, node retention/caching policy, batching and byte/gas floors are not modelled. The equality condition is proved as single contiguous runs of every block at every level; the recursive child-block permutation description and the optimal-order count (d!)^((d^h-1)/(d-1)) are verified by Python in exhaustive cases, not formalised in Lean. Combinatorial signer-state law; no unforgeability or QROM claim. No defect is claimed."
+}
