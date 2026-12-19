@@ -52,6 +52,7 @@
   "research_direction": "Hash-based signatures: exact cross-scheme WOTS+C digit order and decode separation at pinned leanSPHINCS/leanXMSS",
   "provenance": {
     "mode": "discovery",
+    "discovery_basis": "Discovery audit 2026-12-19: inspected the pinned leanVM@b813e679 Statement.LeanSphincs and Statement.LeanXmss sources defining Sphincs.TargetSum.decodeDigest (target sum 128), LeanXmss.Codeword.decode (target sum 133), HashSig.digestDigits and HashSig.digitSum, and scanned credited and open post-quantum-signatures records (2,646 distinct PR titles) for base2b, base_2b, digit permutation and decodeDigest. The nearest records (#3072, #3076, #3089, #2860, #2533, #3048) cover the leanSPHINCS encode dichotomy, leanXMSS decode acceptance count, bit-plane parity, C13 gate extraction, public-key cross-parse and signature byte interface; none states that base_2b digits are the byte-block reversal of digestDigits or the resulting exact separation of the 128 and 133 decode gates proved here.",
     "sources": [
       {
         "reference": "https://github.com/leanEthereum/leanVM/tree/b813e6792/formal/Statement",
