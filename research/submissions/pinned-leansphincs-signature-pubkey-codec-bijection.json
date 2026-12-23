@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned leanSPHINCS signature/public-key codec exact: 7740/32-byte fields-bytes bijections, no aliasing (formal)",
+  "claim": "Contribution.result is stated over the pinned leanVM@b813e679 objects (import Statement.LeanSphincs): Sphincs.SignatureFields, Sphincs.Signature, Sphincs.PublicKeyFields and Sphincs.PublicKey, zero hypotheses, zero custom definitions in the root statement. (1) For every signature fields value, reading back its written signature returns the fields exactly and the written bytes are exactly 7740 long (16 randomizer + 24x176 FORS openings + 1156+1156+1188 layer signatures). (2) For every 7740-byte signature, writing its read fields returns the signature exactly and the fields bytes are the signature bytes. (3) For every public-key fields value, reading back its written public key returns the fields and the bytes are exactly 32 long. (4) For every 32-byte public key, writing its read fields returns the key exactly with the same bytes. Together: the pinned fields/bytes maps are two-sided bijections at both sizes, so every byte string of pinned length is exactly one fields value, with no padding, truncation or aliasing, across the dependent layer heights 8/8/10 and the big-endian WOTS+C counters.",
+  "novelty": "Duplication scan 2026-12-23 of MuncleUscles/post-quantum-signatures: the newest 600 PR titles (#3528-4127) were scanned by keyword; serial, toBytes, Signature.fields, PublicKey, ForsTreeOpening, LayerSignature, littleEndian, 7740 and signature-byte hits were zero, and codec hits were the leanXMSS codec #3719, EthLib exactBytes #3576 and unrelated base64/rANS/leanISA codecs. GitHub issue search over the whole repository for SignatureFields.toBytes, 7740, Sphincs.Signature, forsTreeOpeningByteCount and layerSignatureOffset each returned total_count 0. The closest record is the merged leanXMSS signature codec #3719 (1556 bytes, little-endian leaf index, one flat chain/path payload); the pinned leanSPHINCS layout is a different scheme and a different parsing problem: 24 FORS openings, three dependent layer signatures of heights 8/8/10 with big-endian counters, variable layer offsets 0/1156/2312, and the joint 32-byte public-key codec, none of which #3719 states. This is the first exact fields/bytes bijection for the pinned leanSPHINCS signature and public key.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3719",
+      "relationship": "Distinct merged leanXMSS signature codec: 1556-byte fields/bytes bijection with little-endian leaf index and flat chain/path payloads. Different scheme and layout from pinned leanSPHINCS: this covers the 7740-byte signature (randomizer, 24 FORS openings, three dependent layer signatures of heights 8/8/10 with big-endian counters and variable offsets) jointly with the 32-byte public-key codec, which #3719 does not state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3641",
+      "relationship": "Distinct closed HashSig digestsPayload segment law: 16 bytes per digest, block i exact, reader readback exact. That is the digest-block primitive used inside the layout; this assembles the whole pinned signature and public key, including FORS openings, dependent layer signatures, counters, offsets and the byte-vector wrappers, into the exact two-sided bijection."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3576",
+      "relationship": "Distinct closed EthLib leanXMSS exactBytes codec dichotomy at EthLib functions (sig 1556, pubkey 32). Different library and different pinned objects; this is about Statement.LeanSphincs SignatureFields/Signature and PublicKeyFields/PublicKey themselves."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3705",
+      "relationship": "Distinct merged pinned leanSPHINCS digest-split fiber law (FORS leaves plus index fiber exactly 64, surjective). That classifies the 34-byte message digest split; this classifies the 7740-byte signature and 32-byte public-key serializations, a disjoint pinned surface."
+    }
+  ],
+  "research_direction": "Hash-based signatures: exact 7740-byte signature and 32-byte public-key codec bijections at pinned leanSPHINCS",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/tree/b813e6792/formal/Statement",
+        "title": "leanVM Statement: LeanSphincs and HashSignatures (pinned b813e679)",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Defines Sphincs.SignatureFields/Signature (7740 bytes: randomizer, 24 FORS openings, three layer signatures of heights 8/8/10 with big-endian counters), Sphincs.PublicKeyFields/PublicKey (32 bytes), their toBytes/toSignature/fields serializers and parsers, and the HashSig little-endian byte codecs that the theorem proves are exact two-sided inverses; the track pins LeanVM@b813e679.",
+        "priority_evidence": "Checked 2026-12-23 against the pinned Statement sources used for local Lean verification."
+      },
+      {
+        "reference": "https://csrc.nist.gov/pubs/fips/205/final",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "SLH-DSA signature layout (randomizer, FORS signature, hypertree layer signatures) that pinned leanSPHINCS instantiates at 24 FORS trees of height 10 and layer heights 8/8/10; the exact byte-level bijection is about the pinned Lean serializers and parsers.",
+        "priority_evidence": "Standard reference for the signature layout; the classification itself is about the pinned Lean definitions."
+      }
+    ],
+    "discovery_basis": "Inspection of the pinned Statement.LeanSphincs serializers showed the signature layout is a nested dependent parsing problem: ForsTreeOpening.ofBytes and LayerSignature.ofBytes slice at fixed and layer-dependent offsets (layerSignatureOffset 0/1156/2312, heights 8/8/10), counters are big-endian while digests are little-endian, and Signature.fields/toSignature wrap the byte list in a 7740-byte vector. A duplication scan of the newest 600 track PR titles (#3528-4127) plus whole-repository issue search on 2026-12-23 found no leanSPHINCS codec record (the merged codec #3719 is leanXMSS). The proof builds exact little/big-endian byte codec inverses, constant- and variable-length flatten segment/slice laws, and assembles them through FORS openings, layer signatures, signature fields and the public key."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pinned-leansphincs-signature-pubkey-codec-bijection.json",
+    "reproduce": "pnp preflight on the PR (hosted 6-checker Lean verification of research/artifacts/pinned-leansphincs-signature-pubkey-codec-bijection.json, theorem Contribution.result, import Statement.LeanSphincs)"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted: duplication scan of the newest 600 track PR titles, pinned-module inspection, and authoring of the Lean exact signature/public-key codec bijection proof."
+  },
+  "limitations": "Scope boundary: the bijection is about the pinned serializers and parsers as functions on all fields values and all byte strings of pinned length. It does not claim that every fields value is produced by the pinned signer for some key and message, nor anything about verification acceptance; it shows the byte layout itself is lossless and alias-free, so distinct fields never share a signature or public-key byte string."
+}
