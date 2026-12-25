@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact budget frontier of pinned VCVio quantum query mass: total and weighted mass at most budget times trace, sharp single query",
+  "claim": "For a pinned VCVio quantum program x run against a quantum runtime R from a positive semidefinite state rho, with per-port query budget b (x.IsQueryBound b), the query mass on each port i is at most b i times the trace of rho; summed over all ports the total query mass is at most (sum over i of b i) times the trace; any query weight w bounded by C i times the trace on port i has total weight over all calls at most (sum over i of C i * b i) times the trace; the masses of the first q calls summed over ports are at most q times the trace; query mass adds exactly under sequencing (bind), and a bind of programs with port-i budgets n and m has mass at most (n+m) times the trace; zero budget on a port forces zero mass there and a pure program has zero mass; a single query on port i followed by a pure continuation attains mass exactly the trace with budget 1, so the budget bound is sharp; and a single query on a different port i' has mass 0 on i and exactly the trace on i'.",
+  "novelty": "Upstream QueryMass.lean proves the per-port budget bound, per-call port-sum bound, weighted-by-mass bound and bind additivity separately, but states no total-over-ports budget bound, no C-weighted total bound in terms of budgets, no first-q-calls bound, no additive budget bound for a bind, no zero-budget vanishing corollary, and no sharpness/divergence computation for a single query (mass exactly trace on the queried port, 0 on every other port, at budget exactly 1). Key-function searches on the track return zero PRs (2026-12-26).",
+  "prior_art": [
+    {
+      "reference": "VCVio Quantum/Comp/QueryMass.lean at pinned VCVio@de1c84d6 (queryMass_le_of_isQueryBoundAt, tsum_queryMassAt_le, tsum_queryWeight_le_tsum_mul_queryMass, queryMass_bind, queryMass_queryBind_self, queryMass_queryBind_of_ne)",
+      "relationship": "Pinned upstream layer characterized here. Upstream gives the per-port/per-call/weighted/bind ingredients; the total-over-ports and weighted budget bounds, first-q bound, bind budget bound, zero-budget vanishing and single-query sharpness/divergence are not stated upstream."
+    },
+    {
+      "reference": "VCVio Quantum/Comp/QueryBound.lean at pinned VCVio@de1c84d6 (IsQueryBound, IsQueryBoundAt, IsQueryBoundAt.bind, isQueryBoundAt_queryBind_iff)",
+      "relationship": "Defines the per-port query budgets used directly in the root statement; the mass-versus-budget frontier proved here is over that budget notion."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures closed #4077 Schwartz-Zippel sharp frontier and open #4814 Renyi max-divergence tightness",
+      "relationship": "Screened this round and not rebuilt: #4077 killed the Schwartz-Zippel vanishing-bound candidate family (rule 48); #4814 occupies the divergence family, distinct from quantum query-mass budget accounting."
+    }
+  ],
+  "research_direction": "QROM signature proofs: exact query-mass budget accounting for square-root hybrid arguments",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened 2026-12-26 behind credited DeferredSampling/ExpectedQueryCount/WeightedCap/MarkedReplies/reachableWhen/probe-eps/collisionPotential/sampleIID/LeakBound and in-judging phaseCell #4662/checkProjector #4668/pair-TV #4682/AcceptedScan #4684/discard-hybrid #4848/charged-rerun #4849/ExpectedPotential #4851/ApproxRelTriple next21, avoiding merit-0 ObservationOracle trace (rule 57), parallelStateT noninterference (rule 58), hook exactness (rule 60) and next17/18/19/20/21 screened-dead lists. Candidates screened and rejected this round: Schwartz-Zippel vanishing bound (closed #4077 exact sharp frontier, same family dead, rule 48), KL divergence data processing (open #4814 Renyi/max-divergence family), ExpectedHit/MarkedHit (adjacent to credited MarkedReplies and in-judging ExpectedPotential), ProjectedHazards/JointPotential (potential family), IndepProduct mOfFn factorization (adjacent to credited sampleIID and closed multi-instance PRF joint-factor claims). QueryMass clean: credited ledger grep queryMass only in own prior submission screening notes, no merged artifact imports VCVio.Quantum.Comp.QueryMass; GitHub open+closed+merged PR search queryMass 0, queryMassAt 0, queryWeight 0, indexMass 0, QuantumRuntime 0, IsQueryBoundAt 0, square-root hybrid 0, slug 0. Hosted-olean evidence: no merged artifact imports VCVio.Quantum.Comp.QueryMass; module presence unproven and must be rechecked at submit (rule 53)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-quantum-query-mass-budget-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-quantum-query-mass-budget-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact quantitative budget frontier for pinned VCVio quantum query mass (the square-root hybrid bookkeeping quantity for QROM signature proofs): per-port, total-over-ports and C-weighted total mass bounds by budget times trace, first-q-calls bound, exact bind additivity with additive budget bound, zero-budget and pure vanishing, sharp single-query attainment at budget 1, and exact other-port divergence (0 versus trace). AI-assisted (Muse)."
+  },
+  "limitations": "Bounds are in terms of the trace of the initial state and require it positive semidefinite; budgets are worst-case per-path call counts (IsQueryBound), so the mass bound can be loose for programs whose high-call paths carry small weight. No square-root hybrid error bound itself is stated; this is the mass accounting such bounds consume. Sharpness is shown at budget 1 by a single query; no n-fold attainment construction is claimed."
+}
