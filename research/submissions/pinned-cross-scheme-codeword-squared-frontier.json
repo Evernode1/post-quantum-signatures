@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned leanSPHINCS/leanXMSS cross-codeword squared frontier exact: odd spectrum 5..365, equality iff unit step resp. two slack chains (formal)",
+  "claim": "Contribution.result is stated over the pinned leanVM@b813e679 objects (imports Statement.LeanSphincs and Statement.LeanXmss): x ranges over Sphincs.Encoding with Sphincs.TargetSum.Valid x (64 WOTS+C chains, digits 0..3, digit sum 128) and y over LeanXmss.Encoding with HashSig.digitSum y = LeanXmss.targetSum = 133, zero custom definitions in the root statement. Writing Q for the squared digit distance, the sum over the 64 chains of the squared digit difference: (1) for every such pair Q is odd and 5 <= Q <= 365; (2) Q = 5 iff on every chain y_i = x_i or y_i = x_i + 1; (3) Q = 365 iff every chain digit pair is one of (0,3), (3,0), (3,3), (1,3), (2,3), (3,1), (3,2) and exactly two chains lie among the last four pairs; (4) the spectrum is exact: an odd q with 5 <= q <= 365 occurs as Q for some such pair iff it satisfies those bounds, so every odd value in the interval is attained and no even value or value outside occurs. The ceiling 365 is not the naive per-chain bound 369: total per-chain slack 18 - (squared difference + 3x + 3y) equals 369 - Q, each slack is even and never 4, and total slack under 4 contradicts the pinned digit sums modulo 3.",
+  "novelty": "Duplication scan 2026-12-25 of MuncleUscles/post-quantum-signatures: the newest 600 PR titles (#4034-4633) were scanned by keyword. Cross-codeword records are the L1 distance frontier between the same two pinned codeword sets (#4438, credited 475: distance 5..123 with dominance/max-digit equality), agreement counts within leanXMSS (#4283), the within-scheme leanSPHINCS codeword distance frontier (#4312), and cross-scheme digit order (#4474). Squared-distance, codeword-spectrum and odd-spectrum keyword hits were zero for this surface (the two squared hits are hash-collision and Schnorr-advantage records). No record states the squared digit distance between the two pinned codeword sets, its parity, its exact odd spectrum 5..365 with every value attained, or the slack-two extremal characterization at the ceiling 365, which is strictly below the naive per-chain bound 369 for a modulo-3 reason.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4438",
+      "relationship": "Distinct credited L1 cross-codeword frontier for the same two pinned codeword sets (distance 5..123, equality iff digitwise dominance resp. a maximal digit on every chain). That is the first moment of the digit differences; this is the second moment: squared distance is odd, ranges over exactly the odd values 5..365, with unit-step equality at the bottom and exactly two slack-two chains at the top. The L1 bounds do not determine the squared spectrum or its ceiling."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4283",
+      "relationship": "Distinct closed agreement frontier for leanXMSS codeword pairs (agreement counts exactly 0..62 and 64, never 63). Agreement counts equal digits within one scheme; this is the squared digit distance across the two schemes at different target sums, with parity, full odd spectrum and both extremal characterizations."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4312",
+      "relationship": "Distinct closed leanSPHINCS WOTS+C codeword distance frontier within one pinned scheme. That compares codewords of the same target sum; this compares a leanSPHINCS codeword (digit sum 128) with a leanXMSS codeword (digit sum 133) under squared distance, where the sum gap forces odd values and the ceiling drops from the naive 369 to 365."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4474",
+      "relationship": "Distinct closed cross-scheme digit-order record (leanSPHINCS base_2b reverses leanXMSS digits in each byte, codewords disjoint). That is about how digits are read from a digest; this is about the geometry of the two valid codeword sets themselves, classifying every attainable squared distance and the extremal pairs."
+    }
+  ],
+  "research_direction": "Hash-based signatures: exact squared-distance odd spectrum between pinned leanSPHINCS (128) and leanXMSS (133) codewords",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/tree/b813e6792/formal/Statement",
+        "title": "leanVM Statement: LeanSphincs, LeanXmss and HashSignatures (pinned b813e679)",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Defines Sphincs.Encoding and Sphincs.TargetSum.Valid at Sphincs.targetSum = 128 over 64 chains, LeanXmss.Encoding at LeanXmss.targetSum = 133, and the shared HashSig.digitSum and HashSig.WinternitzDigit (digits 0..3) that the theorem compares; the track pins LeanVM@b813e679.",
+        "priority_evidence": "Checked 2026-12-25 against the pinned Statement sources used for local Lean verification."
+      },
+      {
+        "reference": "https://csrc.nist.gov/pubs/fips/205/final",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "WOTS+ digit encoding background (base_2b digits and digit-sum target) that pinned leanSPHINCS WOTS+C and leanXMSS instantiate at 64 chains of 2-bit digits with target sums 128 and 133; the squared-distance spectrum itself is about the pinned Lean definitions.",
+        "priority_evidence": "Standard reference for the digit encoding; the classification itself is about the pinned Lean definitions."
+      }
+    ],
+    "discovery_basis": "Inspection of the pinned Statement.LeanSphincs and Statement.LeanXmss codeword definitions, following the credited L1 cross-codeword frontier #4438, raised the second-moment question for the same two codeword sets. The per-chain slack 18 - (squared difference + 3x + 3y) is even and takes values in {0, 2, 6, 8, 12, 14, 18}; total slack is 369 - Q, so Q is odd, and total slack below 4 would leave all but at most one chain with both digits multiples of 3, contradicting 128 and 133 modulo 3, giving the sharp ceiling 365 with exactly two slack-two chains. A duplication scan of the newest 600 track PR titles (#4034-4633) on 2026-12-25 found no squared-distance or codeword-spectrum record. Every odd value 5..365 is attained by three explicit digit-pair families (extremal triples plus unit-step pairs below 289, and slack-reducing families from the ceiling above)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pinned-cross-scheme-codeword-squared-frontier.json",
+    "reproduce": "pnp preflight on the PR (hosted 6-checker Lean verification of research/artifacts/pinned-cross-scheme-codeword-squared-frontier.json, theorem Contribution.result, imports Statement.LeanSphincs and Statement.LeanXmss)"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted: duplication scan of the newest 600 track PR titles, pinned-module inspection, and authoring of the Lean exact cross-scheme squared-distance spectrum proof."
+  },
+  "limitations": "Scope boundary: the spectrum compares the two pinned codeword sets as digit words (digit sums 128 and 133 over the shared 64-chain shape). It does not claim that a given codeword is produced by a particular digest, counter search or signer run, nor anything about chain-walk forgery cost; it classifies exactly which squared digit distances occur between the two pinned encodings and which pairs realize the extremes."
+}
