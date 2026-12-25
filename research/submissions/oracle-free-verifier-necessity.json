@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Oracle-free verifier necessity for OptimalOTS Secure schemes: deterministic zero-cost verify forces failure or budget over 2^127",
+  "claim": "For every pinned OptimalOTS oracle-algorithm scheme with key-generation and signing cost bounds kb and sb, if the scheme is Correct, has signing failure at most epsilon, is Secure, and its verifier is deterministic and costs zero on every input, then 1 <= epsilon + (kb + sb) / 2^securityBits. Security therefore necessitates oracle queries in verification in this model: a deterministic zero-cost verifier is a pure Boolean function of the public key, message and signature, so an attacker who sees the public key classically chooses an accepted signature for a fresh message whenever one exists, and correctness plus the signing-failure bound force one to exist with probability at least 1 - epsilon, at experiment cost kb + sb. The quantitative form is essential: with epsilon = 1 or with inflated cost bounds the bare conclusion that such a scheme is not Secure is false.",
+  "novelty": "New here is this necessity consequence of the pinned Secure, Correct, SigningFailureAtMost, VerifyDeterministic and VerifyCostAtMost definitions jointly, in one root theorem over pinned upstream names only. The proof first shows a deterministic zero-cost program is pure (determinism forbids sampling queries, zero cost forbids hash queries because each costs at least one compression), then runs a pure classical-choice adversary that forges with an accepted signature chosen from the public key alone; the discarded honest signing step is removed by the pinned random-oracle presampling discard lemma, honest acceptance is bounded by the accepted-signature existence event, and the joint accept, signing-failure and rejection events are charged exactly to Secure, the signing-failure allowance and correctness. This is a necessity theorem about verifier oracle use, not a frontier, census or field classification, and no priority over the classical observation is claimed.",
+  "prior_art": [
+    {
+      "reference": "Classical observation for signature schemes in a random-oracle model (a verifier that never queries the oracle and uses no randomness is a pure predicate, so an accepted signature can be found by unbounded classical search from the public key)",
+      "relationship": "The underlying observation is classical and no priority for it is claimed. What is proved here is its exact quantitative form against the pinned Lean definitions, including the experiment cost kb + sb with no verification term, the additive signing-failure allowance, correctness charging the rejection part to zero, and the shared-cache presampling step the pinned experiment requires. The quantitative form also separates the degenerate case epsilon = 1, where the bare non-security conclusion is false."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #2688 (merged): OptimalOTS deterministic zero-cost exact: Deterministic and CostAtMost 0 iff pure, verifier floor sharp",
+      "relationship": "Closest merged neighbour by title/metadata: it characterises deterministic zero-cost programs as pure and states a verifier floor. The present result does not restate that characterisation; it assumes VerifyDeterministic and VerifyCostAtMost 0 jointly with Correct, SigningFailureAtMost and Secure and derives the quantitative security inequality with budget kb + sb. The purity step is proved here directly from the pinned query-cost definitions. Cited from title/metadata only; its body and proof were not read."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PRs #2296 (open), #615 (merged), #4426 and #3807 (closed unmerged) at the 2026-12-26 scan: query-cost frontier, zero-query forgery, oracle-free advantage and verifier-cost floor neighbourhood",
+      "relationship": "Closest open, merged and closed neighbours by title/metadata in a dense oracle-free, zero-query and verifier-cost neighbourhood. None was found by keyword and co-occurrence scans to state this joint Correct, SigningFailureAtMost, VerifyDeterministic, VerifyCostAtMost 0 and Secure necessity inequality. Cited from title/metadata only; their bodies and proofs were not read."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4540 (merged, credited, same author): secret-key guessing necessity for OptimalOTS Secure schemes; PR #4860 (open, same author): public-key binding necessity",
+      "relationship": "Own submissions in the same necessity genre, sharing the pinned presampling transport toolkit; the kinship is disclosed rather than hidden. #4540 bounds secret-key outcomes with a guessing adversary and #4860 assumes a public-key-independent verifier with a self-key adversary; the present result instead assumes a deterministic zero-cost verifier and uses a pure classical-choice adversary. Different hypothesis, adversary and conclusion."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PRs #3105 and #3520 (merged, credited, same author): Admissible field independence and correctness quantifier frontier",
+      "relationship": "Own credited neighbours touching Correct, SigningFailureAtMost and VerifyDeterministic as Admissible fields. Neither uses Secure to force verifier oracle queries; the present bound is about deterministic zero-cost verification under security."
+    }
+  ],
+  "research_direction": "OptimalOTS oracle-algorithm security semantics: necessary verifier oracle queries from Secure, Correct and signing-failure bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/tree/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c",
+        "title": "OptimalOTS pinned Model and OracleAlgorithm definitions",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Pinned upstream Scheme, Secure, Correct, SigningFailureAtMost, VerifyDeterministic, cost fields, PublicKey, Message, Signature and securityBits definitions used directly in the root statement.",
+        "priority_evidence": "Pinned contract definitions only; no competitor proof or body was read or copied."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34",
+        "title": "VCVio pinned random-oracle presampling and EvalDist probability lemmas",
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "relationship": "Pinned presampling discard lemma for the shared random oracle and EvalDist bind-conditioning lemmas used below the root theorem.",
+        "priority_evidence": "Standard pinned library lemmas only; the purity argument, classical-choice adversary, existence-event bound and necessity statement are in the submitted source."
+      }
+    ],
+    "discovery_basis": "Read the pinned Secure experiment and asked what it forces on the verifier's oracle use. A deterministic zero-cost verifier is a pure predicate, so an attacker seeing the public key can classically choose an accepted signature for a fresh message whenever one exists; correctness and the signing-failure bound force existence with probability at least 1 - epsilon, and Secure bounds the win at the experiment's exact cost kb + sb. The honest signing step whose result the experiment discards is removed by presampling. Corpus scans of the signatures track on 2026-12-26 found no exact competitor in this form, in a dense oracle-free and verifier-cost neighbourhood; private drafts are invisible to that scan."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/oracle-free-verifier-necessity.json",
+    "reproduce": "Run the trusted pnp check research/submissions/oracle-free-verifier-necessity.json --lean with the post-quantum-signatures config and protocol-pinned tools; expect pass, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7088d6D01B15ba5C62529A20C9120E60c6ecfc5A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the oracle-free verifier necessity question in the pinned Secure, Correct, SigningFailureAtMost, VerifyDeterministic and VerifyCostAtMost definitions, designed the purity argument, the classical-choice adversary, the existence-event bound, the presampling transport and the joint-event charging arguments, wrote the Lean proof and bundle, and ran the competitor scan and VM compile checks. AI assistance was used for proof search, drafting and checking; the named wallet signs and submits."
+  },
+  "limitations": "This is a necessity bound, not a construction and not a sufficiency claim: querying the oracle in verification alone does not make a scheme Secure. Both verifier hypotheses are needed at this generality: a deterministic verifier that queries the oracle, or a zero-cost verifier using private randomness, is not covered. The budget term charges only honest key generation and signing, so for schemes with very expensive honest parties the bound is weak exactly as the pinned Secure definition is. The additive epsilon is the scheme's own signing-failure allowance and cannot be removed at this generality: with epsilon = 1 a deterministic zero-cost-verifier scheme can be Secure. The underlying observation is classical; novelty is claimed only for the exact pinned-definition quantitative form. Neighbour distinctness rests on title/metadata and keyword scans, not on reading competitor proofs; private drafts are invisible."
+}
