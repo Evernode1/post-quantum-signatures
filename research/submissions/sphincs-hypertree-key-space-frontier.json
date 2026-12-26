@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned leanSPHINCS hypertree key-space exact frontier: image iff, sharing fibers 1/256/65536, key counts (formal)",
+  "claim": "Contribution.result is stated over the pinned leanVM@b813e679 objects (imports Statement.LeanSphincs and Statement.LeanXmss): idx ranges over Sphincs.Index (2^26 indices) and K_l(idx) = (Sphincs.treeOfIndex l idx, Sphincs.leafOfIndex l idx) is its one-time key at hypertree layer l, pinned layer heights 8, 8, 10, zero custom definitions in the root statement. With no hypothesis it classifies the whole hypertree key space: (1) reconstruction and compatibility -- idx = leaf_0 + 256 * tree_0, tree_0 = leaf_1 + 256 * leaf_2, tree_1 = leaf_2, tree_2 = 0 for every index; (2) exact image -- a triple of tree/leaf pairs (t0,l0), (t1,l1), (t2,l2) is realized by some index iff l0 < 256, l1 < 256, l2 < 1024, t0 = l1 + 256 * l2, t1 = l2 and t2 = 0, so every compatible triple is attained and no incompatible triple occurs; (3) exact sharing fibers -- two indices share K_0 iff they are equal (fiber size 1), share K_1 iff the second varies only the low byte of the first (fiber exactly idx - idx % 256 + r, r < 256), and share K_2 iff it varies only the low 16 bits (fiber exactly idx - idx % 65536 + r, r < 65536); (4) exact distinct one-time key counts per layer as image cardinalities: 67108864 bottom, 262144 middle and 1024 top keys.",
+  "novelty": "Duplication scan 2026-12-26 of MuncleUscles/post-quantum-signatures: newest 700 PR titles (#4159-4858) scanned by keyword; hits for treeOfIndex, leafOfIndex, hypertree key and key-space were zero. Nearest records: secret-material delegation frontier over index sets (#4692, byte-cost per distinct middle/top key, not the key-space classification), verifyFields three-layer acceptance classification (#4349, verifier gates and digest fibre), signer-layers-are-index-only frontier (#4497, same digest index, same layer signatures), and same-index reuse pair floor at the signature limit (#4728, counting floor over signature sequences). The cross-codeword surface of credited #4438 and rejected second-moment #4659 is deliberately not revisited. No record states the joint image of the three hypertree keys of an index, the exact 1/256/65536 sharing fibers, or the per-layer distinct key counts 67108864/262144/1024 for the pinned treeOfIndex/leafOfIndex maps.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4692",
+      "relationship": "Distinct open secret-material delegation frontier for pinned leanSPHINCS index sets (24640|S| + 64 per distinct middle/top key): a delegation byte-cost formula counting distinct keys inside a chosen index set. This classifies the underlying key space itself -- which key triples occur at all, exactly which indices share a key at each layer, and the total distinct key count of each layer over all 2^26 indices."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4349",
+      "relationship": "Distinct closed verifyFields three-layer acceptance classification (first-failure gates, layer masking, digest fibre, index geometry): when verification accepts. This is about the index-to-key map alone, with no verifier, digest or signature: its exact image, sharing fibers and per-layer key counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4497",
+      "relationship": "Distinct open signer frontier (same digest index gives the same layer signatures and failure). That fixes one index and varies the signing run; this varies the index and classifies exactly when two indices land on the same one-time key at each layer, with fiber sizes 1, 256 and 65536."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4728",
+      "relationship": "Distinct open same-index reuse pair floor at the pinned signature limit (pigeonhole floor over signature sequences sharing one full index). This is the layerwise refinement underneath it: sharing only the middle key is a 256-index fiber and sharing only the top key a 65536-index fiber, with exact per-layer key counts."
+    }
+  ],
+  "research_direction": "Hash-based signatures: exact hypertree key-space image, sharing fibers and key counts at pinned leanSPHINCS",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/tree/b813e6792/formal/Statement",
+        "title": "leanVM Statement: LeanSphincs, LeanXmss and HashSignatures (pinned b813e679)",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Defines Sphincs.Index (2^indexBits, indexBits = 26), Sphincs.layerHeight (8, 8, 10), Sphincs.bitsBelowLayer, and the pinned Sphincs.treeOfIndex and Sphincs.leafOfIndex maps whose joint image, sharing fibers and per-layer key counts the theorem classifies; the track pins LeanVM@b813e679.",
+        "priority_evidence": "Checked 2026-12-26 against the pinned Statement sources used for local Lean verification."
+      },
+      {
+        "reference": "https://csrc.nist.gov/pubs/fips/205/final",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Hypertree background (layered XMSS trees, tree and leaf addresses of a one-time key) that pinned leanSPHINCS instantiates with three layers of heights 8, 8, 10 over a 26-bit index; the classification itself is about the pinned Lean definitions.",
+        "priority_evidence": "Standard reference for the hypertree structure; the classification itself is about the pinned Lean definitions."
+      }
+    ],
+    "discovery_basis": "After the cross-codeword squared frontier #4659 flipped from provisional accept to final merit/novelty reject on 2026-12-26, the refill audit deliberately left the codeword surface (adjacent-meet, triple-XOR, bitwise-majority and other codeword functionals are also crowded in the newest titles) and inspected the pinned hypertree index maps treeOfIndex and leafOfIndex, which no newest-700 title mentions. Writing the three keys of an index out gives tree_0 = idx / 256, leaf_0 = idx % 256, tree_1 = idx / 65536, leaf_1 = idx / 256 % 256, tree_2 = 0, leaf_2 = idx / 65536, from which the compatibility equations, exact joint image, 1/256/65536 sharing fibers and per-layer key counts 67108864/262144/1024 follow and are each attained. Duplication scan of the newest 700 track PR titles (#4159-4858) on 2026-12-26 found no treeOfIndex, leafOfIndex, hypertree-key or key-space record."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sphincs-hypertree-key-space-frontier.json",
+    "reproduce": "pnp preflight on the PR (hosted 6-checker Lean verification of research/artifacts/sphincs-hypertree-key-space-frontier.json, theorem Contribution.result, imports Statement.LeanSphincs and Statement.LeanXmss)"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted: duplication scan of the newest 700 track PR titles, pinned-module inspection, and authoring of the Lean exact hypertree key-space frontier proof."
+  },
+  "limitations": "Scope boundary: the classification is about the pinned index-to-key maps treeOfIndex and leafOfIndex over all 2^26 indices. It does not claim which indices a given message digest reaches, anything about FORS openings, chain walks or forgery cost, or that sharing a middle or top key alone yields a forgery; it classifies exactly which key triples occur, which indices share a key at each layer, and how many distinct one-time keys each layer has."
+}
