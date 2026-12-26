@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio joint linear-functional collision exact: dependent pair leaks 1/|F|, independent pair 1/|F|^2 (formal)",
+  "claim": "Contribution.result over pinned VCVio GroupModel.LinearFunctional: for two functionals L,M of a uniform table rho over a finite field F, Pr[sum L i * rho i = t and sum M i * rho i = u] is exactly 1/|F|^2 when some 2x2 minor L i * M j - L j * M i is nonzero; exactly 1/|F| when every minor vanishes, the pair is not both zero, and targets are consistent (t * M i = u * L i for all i); exactly 0 in the dependent inconsistent case; and 1 or 0 according as (t,u)=(0,0) when both functionals vanish. So two generic-group functional collisions are independent iff a minor is nonzero; a dependent pair leaks a full field element, not two.",
+  "novelty": "First joint frontier for prEvent_sum_mul_uniform_le / LinearFunctional (GitHub PR search 2026-12-26: prEvent_sum_mul_uniform, LinearFunctional, joint linear functional = no PR; slug absent from research). Upstream proves only the one-functional bound at most 1/|F| for a nonzero functional. Own credited affine-collision frontier (#3809 merged) is the one-variable affine equation with adaptive coefficients and a vanishing-coefficient defect; this is the two-functional joint law over a uniform table, with the minor/dependence trichotomy and exact consistency condition, not a restatement or parameter instance of #3809.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3809",
+      "relationship": "Own merged affine-collision defect frontier for prEvent_affine_uniform_le (one affine equation, adaptive coefficients, probability s+w/|F|). Distinct: joint distribution of two functionals of one uniform table, minor-nonvanishing iff joint uniformity 1/|F|^2, dependent consistency iff 1/|F|."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4702",
+      "relationship": "Own queued time-lock DelaySecure frontier. Distinct surface and mechanism; no linear-functional content."
+    }
+  ],
+  "research_direction": "VCVio generic group model: exact independence threshold for pairs of linear-functional collisions in extraction/collision bounds.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Hunt 2026-12-26 PQS refill 2 slots (queued #4702/#4844/#4845 cap5, credited 11862; lessons #4667 isolated helper, #4669 triviality). GroupModel.LinearFunctional.Collision virgin in PR search; joint minor trichotomy is sharp-threshold/defect genre with substantive fiber/kernel counting proof, est225/325 upside higher (affine sibling credited 1200)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-joint-linear-functional-collision-frontier.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-joint-linear-functional-collision-frontier.json; compile artifact source with imports VCVio.CryptoFoundations.GroupModel.LinearFunctional.Collision, Mathlib.Tactic under Lean 4.36.0 plain and module mode; axioms exactly [propext, Classical.choice, Quot.sound], sorry/_private absent, end Contribution."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5E558BD7778d2A66EAAE8f13892D52Cf59EEC21C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Hunted fresh PQS defect surfaces avoiding queued/rejected/crowded siblings, found the unclassified joint law for two linear functionals of a uniform table, derived the minor/dependence/zero trichotomy with exact consistency condition via joint-map fiber/kernel/range counting and Cramer surjectivity, proved and verified locally in plain and module mode."
+  },
+  "limitations": "Statement is about the pinned uniform-table functionals over a finite field with decidable equality; it classifies the joint collision probability exactly but does not bound adaptive multi-query generic-group adversaries beyond this two-functional event."
+}
