@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact Fischlin completeness error: honest rejection = Pr[sum of ρ minimum hashes > S]; VCVio completenessError exact iff ρ = 1, strict for ρ ≥ 2 (formal)",
+  "claim": "SELECTED THEOREM FischlinExact.result (Lean 4.36.0, imports [VCVio.CryptoFoundations.Fischlin.Completeness, Mathlib.Tactic], no dependencies), in the exact setting of pinned VCVio Fischlin.almostComplete (Fischlin/Completeness.lean L1306): a perfectly complete Sigma-protocol σ, a generable relation, parameters ρ, b, S, t = FinEnum.card Chal, any message. Let R = Pr[S < M_1 + ... + M_ρ], stated as the finite sum over v : Fin ρ → Fin (2^b) with S < Σ v i of Π_i P(M = v i), where the M_i are independent copies of the minimum of t uniform draws from Fin (2^b): P(M = k) = ((2^b − k)/2^b)^t − ((2^b − k − 1)/2^b)^t. (1) For every δ, upstream's SignatureAlg.Complete (Fischlin σ hr ρ b S M) (Fischlin.runtime ρ b M) δ holds iff R ≤ δ. So R is the exact completeness error: the honest game keygen; sign; verify of the Fischlin signature scheme rejects with probability exactly R (supporting lemmas game_false and game_true state this directly for the random-oracle game). The law does not depend on σ. (2) For S = 0: R = 1 − (1 − ((2^b − 1)/2^b)^t)^ρ. (3) For ρ > 0: R = completenessError ρ b S t iff ρ = 1 or 2^b ≤ ⌊S/ρ⌋ + 1 (where both are 0). (4) For ρ ≥ 2 and ⌊S/ρ⌋ + 1 < 2^b: R < completenessError ρ b S t. Examples (exact rationals, cross-checked by simulation of the signer; not formal conjuncts): ρ = 2, b = 2, t = 2, S = 0 gives R = 207/256 ≈ 0.809 while completenessError = 9/8 is vacuous; ρ = 8, b = 4, t = 16, S = 8 gives R ≈ 0.0510 against 0.9445. Supporting lemmas: game_false, game_true, model_false, search_hash_point, search_hash_tail, fischlinUnifSearch_prEvent_minGt_eq, prEvent_mOfFn_fin, tail_sum, exists_sum, one_sub_pow_lt. Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "New: the exact honest-rejection probability of the pinned Fischlin signature scheme, replacing upstream's bound. Scope: this is the signer's grinding-failure law of a signature scheme (SignatureAlg.Complete of the Fischlin signature), i.e. the policy's \"signer retry/grinding distributions\", the footing on which #2705 was credited; it is not a knowledge-error or extraction result. Upstream proves only R ≤ completenessError (pigeonhole plus a union bound over the ρ repetitions); #3660 was rejected because its identity concerned that bound, 'not the actual verification-failure probability'. This record proves the actual probability. Steps not in upstream: (a) the equality form of the per-repetition tail (upstream has only ≤, since it does not use that the responses are lossless), giving the exact point masses of each repetition's kept hash; (b) the factorisation of the joint law of the ρ kept hashes into a product, so rejection is a finite sum of products; (c) the telescoping tails and the closed form at S = 0; (d) the exact comparison: completenessError is attained iff ρ = 1 (or both vanish), and for ρ ≥ 2 the rejection probability is at most 1 − (1 − p)^ρ < ρp (strict Bernoulli), so the union bound is never tight. Part 1 of the source is upstream's private game-to-model bridge reproduced verbatim and labelled as such; it is not claimed. Credit: #2705 (credited) gives the exact law of the signer's query count, a different random variable (the number of hash queries, not the kept minimum). Chen–Lindell (CiC 2024) compute the S = 0 per-repetition failure (1 − 2^−b)^(2^t) in their notation (2^t challenges; ((2^b − 1)/2^b)^t here) and then apply the same union bound. Duplicate search 2026-12-25 over all PR states, titles and bodies (Fischlin, completenessError, completeness error, honest rejection, #2705, #3660): no record states the operational rejection law or the strictness.",
+  "limitations": "(1) Exact for the pinned Fischlin construction: perfectly complete σ, the signer's sequential min search with early exit at hash 0, lazy random oracle on an empty cache. Sigma-protocols that are not perfectly complete, and other oracle models, are not covered. (2) Statement (1) is a finite sum over (2^b)^ρ hash vectors, not a closed form for general S. Only S = 0 gets a closed form. The numerical examples are computed outside Lean. (3) Completeness only: nothing about knowledge soundness, extraction or unforgeability. (4) About 1,070 lines (Part 1) are upstream's private proof copied verbatim, because the bridge lemmas are private upstream. They are upstream's work, not this record's. (5) The operational event 'sum of the minima exceeds S' is the event Fischlin (CRYPTO 2005) and upstream already bound. The new content is its exact probability on the pinned definitions and the exact comparison with the pinned bound, not a new transform or a new attack.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/Fischlin/Completeness.lean",
+      "relationship": "Pinned upstream: Fischlin.almostComplete and completenessError (union bound). This record proves the exact value and shows when the bound is tight. Part 1 of the source reproduces upstream's private lemmas verbatim (labelled), including fischlin_game_eq_model, modelGame, fischlinUnifSearch and minUnifAux_prEvent_gt_none. It uses the public Fischlin.runtime, fischlinImpl, run_mOfFn_query_hit and completenessError directly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2705",
+      "relationship": "Credited (325): exact geometric tail and second moments of the Fischlin signer's query count. A different random variable from the one here: it counts queries, while this record uses the kept minimum hash and the verifier's verdict. This record extends the exact analysis of the pinned Fischlin signer to its verification-failure probability."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3660",
+      "relationship": "Rejected: proved a conservation identity about completenessError in the regime S < ρ. The judge noted that completenessError is an upper bound, 'not the actual verification-failure probability'. This record supplies that actual probability and shows the bound is strict for ρ ≥ 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4252",
+      "relationship": "Credited: exact count of accepting small-sum hash assignments (smallSumCount), which is used for knowledge soundness. This record is complementary: it covers the completeness side, which needs the honest minimum-hash law, not a count."
+    },
+    {
+      "reference": "M. Fischlin, Communication-Efficient Non-Interactive Proofs of Knowledge with Online Extractors, CRYPTO 2005, Lemma 1",
+      "relationship": "Source of the transform and its completeness bound, which is analysed through the same event (the sum of the minimum hashes exceeds S). No exact probability is given there."
+    },
+    {
+      "reference": "Y.-H. Chen and Y. Lindell, Optimizing and Implementing Fischlin's Transform for UC-Secure Zero-Knowledge, IACR Communications in Cryptology 1(2), 2024, Sec. 3",
+      "relationship": "For S = 0, gives the exact per-repetition failure probability and then a union bound ρ·e^(−2^(t−b)). The exact S = 0 value 1 − (1 − q^t)^ρ here follows from per-repetition independence. The general-S law and the strictness are not stated there."
+    }
+  ],
+  "research_direction": "Exact signer/verifier failure laws of pinned VCVio ROM signature transforms (Fischlin) replacing union bounds",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/Fischlin/Completeness.lean",
+        "title": "VCVio Fischlin/Completeness.lean: almostComplete, completenessError",
+        "authors": [
+          "Oleksandr Vovkotrub"
+        ],
+        "relationship": "Upstream bound whose exact value is proved here; source of the verbatim Part 1.",
+        "priority_evidence": "VCVio commit de1c84d6, pinned in Policy v7."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2705",
+        "title": "Fischlin search query count: exact geometric tail, second moment",
+        "authors": [
+          "chongqianli7"
+        ],
+        "relationship": "Credited exact analysis of the same signer, for the query count. This record extends it to the verification-failure law.",
+        "priority_evidence": "Merged, credited 325."
+      }
+    ],
+    "discovery_basis": "Scout of the pinned Fischlin bound after the #3660 verdict. The law was checked before building by exact rational convolution and by Monte Carlo simulation of the signer (5 parameter sets, all agreeing)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fischlin-exact-completeness-error.json",
+    "reproduce": "Run the pinned full Lean verifier (Policy v7 image ba418ed1) on research/artifacts/fischlin-exact-completeness-error.json, root FischlinExact.result, imports [VCVio.CryptoFoundations.Fischlin.Completeness, Mathlib.Tactic], no dependencies. #print axioms gives propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "AI-assisted (Claude, Anthropic) gap analysis, Lean formalization and verification; human-directed submission. Part 1 of the Lean source is upstream VCVio code by Oleksandr Vovkotrub, reproduced verbatim under Apache-2.0.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
