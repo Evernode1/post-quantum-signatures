@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact antipodal-distance spectrum of pinned leanXMSS WOTS+C acceptance: odd distances 1..59, maximum iff every antipodal pair saturated (formal)",
+  "research_direction": "Pinned leanXMSS WOTS+C acceptance (64 chains, digits [0,3], target 133): antipodal pair digit distance and its exact spectrum.",
+  "claim": "Pair each chain j<32 with its antipode j+32 and write D x for the total antipodal digit distance sum_j |x_j - x_{j+32}| and M x for sum_j min(x_j,x_{j+32}). For every even length v+v and digit word over [0,3], the per-pair identities |a-b|+2*min(a,b)=a+b and |a-b|+(a+b)<=6 (equality iff max(a,b)=3) sum to D x + 2*M x = digit sum and D x + digit sum <= 6v. At the pinned leanXMSS parameters (LeanXmss.Encoding, HashSig.digitSum, targetSum 133) this forces D x odd with 1<=D x<=59, and D x=59 iff every antipodal pair contains a saturated chain (digit 3). Every odd value 2k+1 with k<=29 is attained: for k>=2, with t=29-k<=27, t pairs (2,2) then 27-t pairs (3,1) then five pairs (3,2) have digit sum 133 and antipodal distance 59-2t=2k+1; distance 1 is attained by pairs (3,3),(3,3),(2,3) then (2,2) pairs, and distance 3 by 25 pairs (2,2), five pairs (3,3), one pair (3,0) and one pair (0,0). Hence the antipodal-distance spectrum of the pinned acceptance layer is exactly the odd integers 1..59.",
+  "novelty": "Measured 2026-12-26 over 1499 submission files on the research branch (head 101bc8d7) and 401 open PR titles: 'antipodal distance' has 0 mentions in submissions and 0 open PR titles contain 'antipodal'; 'antipodal' occurs in only 2 submissions (dihedral orbit frontier, where antipodal symmetry is the stabilizer mechanism, and one-swap regularity), 'opposite chains' 0, 'half-turn' 1. The slug is free in the current research tree. Nearest neighbours measure different objects: dihedral orbit classifies rotation/reflection orbits (64 or 128) and never sums antipodal digit distances; mirror mismatch counts unequal mirror pairs (i,63-i), a count of pairs rather than total digit distance over antipodal pairs (i,i+32); descent spectrum counts adjacent drops in chain order; one-swap regularity is the degree of the transfer graph; convex-cost minimum identifies balanced words as separable-cost minimizers; certificate complexity counts displayed chains certifying the verdict. The exact odd spectrum 1..59, the parity identity D+2M=133, and the saturated-pair characterization of the maximum are new.",
+  "limitations": "Antipodal pairs are the half-turn pairs (j,j+32) in chain order; no claim about other lags, mirror pairs, hash-chain execution, digest preimages, or signature security. The general identities are stated for even length v+v and digit cap 3; the spectrum 1..59 and extremal characterization are pinned-parameter (64 chains, target 133), where parity of the odd target excludes distance 0 and every even distance. Local verification is stub-partial against a faithful same-name anchor (chainLength=2^2, WinternitzDigit, digitSum, chainCount=64, ChainIndex, Encoding, targetSum=133); the hosted verifier compiles against the real Statement.LeanXmss. The root let-binds the antipodal distance and minimum sums once and names only pinned upstream constants otherwise.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leanxmss-dihedral-orbit-frontier.json",
+      "relationship": "Nearest antipodal neighbour: rotation/reflection orbit sizes 64/128, antipodal symmetry as stabilizer mechanism. No antipodal digit-distance sum or spectrum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leanxmss-mirror-mismatch-frontier.json",
+      "relationship": "Counts unequal mirror pairs (i,63-i), spectrum 1..32. A pair count over mirror pairing, not total digit distance over antipodal pairs (i,i+32)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/wotsc-descent-spectrum-frontier.json",
+      "relationship": "Adjacent-descent count spectrum (at most 41) via a telescoping potential. Adjacent order statistic, not half-turn pair distance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/wotsc-one-swap-regularity-classification.json",
+      "relationship": "Degree regularity of the one-swap transfer graph on the constant-sum layer. Graph degree, not antipodal distance of a codeword."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/wotsc-convex-cost-minimum.json",
+      "relationship": "Balanced words are unique minimizer profile of separable strictly-convex digit costs. Static optimality, no pair-distance spectrum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leanxmss-digit-certificate-complexity-dichotomy.json",
+      "relationship": "Which displayed chain subsets certify the digit-sum verdict. Certification at a word, not antipodal mismatch between chain halves."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "On 2026-12-26, after signatures #4671 (pairwise-averaging) was rejected on merit and a signatures slot opened, candidate families were screened against 1499 research-branch submissions and 401 open PR titles; a mode-frequency candidate was found already open as PR #4749 and dropped, and antipodal distance had 0 mentions. The spectrum follows from two per-pair facts summed over the 32 antipodal pairs: |a-b|+2*min(a,b)=a+b gives D+2M=133 (odd D, D>=1), and |a-b|+(a+b)=2*max(a,b)<=6 gives D<=59 with equality iff every pair contains a saturated chain; block pair profiles (2,2)/(3,1)/(3,2) interpolate every odd value from 5 to 59, with explicit profiles at 1 and 3.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/tree/research/research/submissions",
+        "title": "post-quantum-signatures credited submissions",
+        "authors": [
+          "post-quantum-signatures contributors"
+        ],
+        "relationship": "Coverage screen over 1499 submissions and 401 open PR titles for antipodal distance and neighbouring measures.",
+        "priority_evidence": "Research branch head 101bc8d7 counted 2026-12-26; slug absent from the current research tree; no open PR title contains 'antipodal'."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-wotsc-antipodal-distance-spectrum-exact.json",
+    "reproduce": "Run pnp check research/submissions/leanxmss-wotsc-antipodal-distance-spectrum-exact.json with the pinned tools (clientCommit da044c0). Contribution.result is proved over Statement.LeanXmss plus specific Mathlib modules (no sorry, no native_decide, no Fintype.card of a subtype); the root let-binds the antipodal distance and minimum sums once and names only pinned upstream constants otherwise. Locally verified 2026-12-26 stub-partial against a faithful same-name anchor (chainLength=2^2, WinternitzDigit, digitSum, chainCount=64, ChainIndex, Encoding, targetSum=133): lake env lean --trust=0 -DwarningAsError=true, EXIT=0, axioms propext, Classical.choice, Quot.sound, no sorryAx. Hosted verifier compiles the real Statement.LeanXmss."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Candidate selection, coverage checks, proof and submission draft by Muse Spark (Meta AI) via Muse, directed by the account owner.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xC39caEf59a3038dfe2Fd9FC28f0E36CE170C4da8"
+  }
+}
