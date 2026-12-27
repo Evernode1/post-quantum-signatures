@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact addressed FORS ancestor frontier at pinned leanSPHINCS: pair, fiber and block counts, unique height, shared node address iff, separation (formal)",
+  "claim": "Contribution.result is stated over pinned leanVM@b813e679 objects (imports Statement.LeanSphincs and Statement.LeanXmss): a, b : Sphincs.ForsLeafIndex (leaves of a height-10 FORS tree), idx : Sphincs.Index, kappa : Sphincs.ForsTreeIndex, and the pinned address Sphincs.hashDomainFields (.forsNode idx kappa j node) hashed by the forsTreeRecover fold, zero custom definitions in the root statement, no hypothesis. It gives the complete exact addressed ancestor profile: (1) exactly 1024 ordered leaf pairs have exact shared-ancestor height 0 and exactly 1024 * 2^(k-1) have exact height k >= 1 (share at k, differ at k-1); (2) at every fixed leaf exactly 1 leaf has exact height 0 from it and exactly 2^(k-1) have exact height k >= 1; (3) every height-k ancestor block has exactly 2^k leaves if q < 2^(10-k) and is empty otherwise; (4) every ordered pair has a unique exact height at most 10; (5) openings of one instance and tree with exact height k carry the same pinned forsNode address at height j iff k <= j; (6) valid forsNode addresses (j <= 10, node < 2^(10-j)) are equal iff instance, tree, height and node all agree, no aliasing across 24 trees, eleven heights or instances.",
+  "novelty": "Duplication scan 2026-12-27 of MuncleUscles/post-quantum-signatures: newest 700 PR titles (#4669-5368) scanned by keyword (leaf-pair, ForsLeafIndex, forsNode, hashDomain, shared-path, lowest common ancestor: 0 hits; fors-address: only #4818 forsSecret PRF input). No record states the FORS leaf-pair ancestor profile or the forsNode address sharing/separation frontier. Nearest: leanXMSS shared-address stratification (#4745, XMSS node addresses above the LCA, not FORS counts or separation), FORS tree-index overshoot (#5154, forsTreeIndex saturation aliasing outside the valid node range, not valid-range address separation or pair counts), hypertree shared siblings (#4879, index bits), FORS agreement graph (#4928, graph invariants across trees), addressed hash binding (#4636, hash equality as Keccak collision, not address equality classification). Codeword (#4438/#4659), codec (#4161), hypertree key space (#4920) and digest partition (#5144) surfaces are not revisited.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4745",
+      "relationship": "Distinct leanXMSS two-leaf shared-address stratification (XMSS node addresses shared exactly above the LCA, 33-l of 32 levels). This is the pinned leanSPHINCS FORS analogue plus what that record does not state: exact ordered-pair, fixed-leaf and ancestor-block counts by exact height, uniqueness, and global forsNode address separation across instances, trees and heights."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5154",
+      "relationship": "Distinct FORS tree-index overshoot record (forsTreeIndex block recovery, height saturation collisions and node overflow alias outside the valid range). This classifies equality of the full pinned forsNode addresses inside the valid range (j <= 10, node < 2^(10-j)): equality iff instance, tree, height and node agree, and ties it to leaf-pair exact heights."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4879",
+      "relationship": "Distinct shared-authentication-siblings record for two pinned leanSPHINCS hypertree indices (prefix thresholds, 0..26 spectrum over index bits). This counts FORS leaf pairs by lowest-common-ancestor height in one height-10 tree and classifies which pinned forsNode addresses two openings share."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4928",
+      "relationship": "Distinct FORS agreement-graph record (chromatic number, clique cover and transversal number at every agreement level over the 24 trees). This is the exact pair, fiber and block census by shared-ancestor height inside one tree, with the addressed-node sharing iff and address separation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4636",
+      "relationship": "Distinct leanSPHINCS addressed hash binding record (verification/PRF hash equality is a truncated Keccak collision, FORS alias sharp). This classifies equality of the addresses themselves before hashing: valid forsNode addresses never alias across instance, tree, height or node, and two openings share one exactly at and above their exact height."
+    }
+  ],
+  "research_direction": "Hash-based signatures: exact addressed FORS ancestor frontier at pinned leanSPHINCS",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/tree/b813e6792/formal/Statement",
+        "title": "leanVM Statement: LeanSphincs, LeanXmss and HashSignatures (pinned b813e679)",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Defines Sphincs.ForsLeafIndex, ForsTreeIndex, Index, forsTreeIndex, hashDomainFields and the forsTreeRecover fold whose height-j node is leaf / 2^j; the track pins LeanVM@b813e679.",
+        "priority_evidence": "Checked 2026-12-27 against the pinned Statement sources used for local Lean verification."
+      },
+      {
+        "reference": "https://csrc.nist.gov/pubs/fips/205/final",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "FORS background (k trees of height a, authentication paths, ADRS domain separation) that pinned leanSPHINCS instantiates with 24 trees of height 10; the profile itself is about the pinned Lean definitions.",
+        "priority_evidence": "Standard reference for the FORS structure; the profile itself is about the pinned Lean definitions."
+      }
+    ],
+    "discovery_basis": "Fresh-candidate audit 2026-12-27: the pool53 leaf-pair ancestor candidate was judged routine-extension exposed (pure Fin-1024 quotient arithmetic, the shape that drew routine-extension rejects), so it was strengthened to the pinned addressing the verifier actually hashes. Two leaves share their height-k ancestor iff their values agree after division by 2^k; quotient/remainder counting gives the exact-height pair counts 1024 and 1024 * 2^(k-1), the fixed-leaf sibling-subtree fiber 2^(k-1), ancestor blocks of size 2^k below 2^(10-k) and empty beyond, and monotonicity gives a unique exact height. The pinned forsNode address carries treeOfIndex/leafOfIndex of the instance, the height, and forsTreeIndex kappa j node = kappa * 2^(10-j) + node, all below their BitVec widths in the valid range, so address equality forces instance, tree, height and node to agree; hence two openings share their height-j forsNode address iff j is at least their exact height. Duplication scan of the newest 700 track PR titles (#4669-5368) on 2026-12-27 found no FORS leaf-pair ancestor or forsNode separation record."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sphincs-fors-addressed-ancestor-frontier.json",
+    "reproduce": "pnp preflight on the PR (hosted 6-checker Lean verification of research/artifacts/sphincs-fors-addressed-ancestor-frontier.json, theorem Contribution.result, imports Statement.LeanSphincs and Statement.LeanXmss)"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted: duplication scan of the newest 700 track PR titles, pinned-module inspection, and authoring of the Lean exact addressed FORS ancestor frontier proof."
+  },
+  "limitations": "Scope boundary: the profile is about ordered leaf pairs of one pinned height-10 FORS tree and equality of pinned forsNode addresses in the valid range. It does not claim anything about hash values, opening recovery, forgery cost, or addresses of other hash domains (chain, leaf, encoding, forsRoots, PRF domains)."
+}
