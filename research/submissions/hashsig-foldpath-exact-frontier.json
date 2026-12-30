@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact frontier of pinned HashSig foldPath: split aggregation, sibling iff, node essentiality, level/index rigidity, both schemes (formal)",
+  "claim": "Contribution.result is stated over pinned leanVM@b813e679 objects (imports Statement.LeanSphincs and Statement.LeanXmss), zero custom definitions in the root statement and zero hypotheses, in the identity monad. For HashSig.OverPermutation.foldPath: (1) split aggregation: foldPath node idx sib (a+b) v = foldPath (fun l j payload => node (a+l) j payload) (idx / 2^a) (fun l => sib (a+l)) b (foldPath node idx sib a v) for all a, b; (2) locality: agreement of siblings at levels below levels and of the node function at coordinates (l, idx / 2^(l+1)), l < levels, gives equal roots; (3) sibling exactness iff: equality for every node function and starting value holds iff sib and sib' agree at every level below levels, so every path sibling is essential and no sibling at or above levels matters; (4) node essentiality: at every relevant coordinate (l0, idx / 2^(l0+1)) there are node, node' differing only there, a sibling sequence and a starting value whose roots differ; (5) rigidity iff: equality of foldPath node idx sib levels v and foldPath node idx' sib levels' v for every node, sib and v holds iff levels = levels' and (levels = 0 or idx = idx'); (6) attainment boundary: at levels = 0 the root is v, and for levels > 0 every target is attained by changing only the top node coordinate (levels-1, idx / 2^levels); (7) whole-system instances: the split law at LeanXmss.Verification.treeFold for every permutation function, parameter, key and path, at Sphincs.Verification.treeFold for every seed, layer, tree, leaf and path, and at Sphincs.Verification.forsTreeRecover split at every a <= forsTreeHeight, with the honest forsLeafHash starting value.",
+  "novelty": "Duplication scan 2026-12-29 of MuncleUscles/post-quantum-signatures: newest 700 PR titles (#5043-5742) scanned by keyword (foldPath: 0; treeFold: 0; forsTreeRecover: 0; buildTree: 3 hits #5222/#5345 call trace and #5463 merkleLevels agreement, plus own queued #5696 buildTree influence). GitHub search_code on the track repository for foldPath, treeFold and forsTreeRecover each return total_count 0. No record states the exact dependence frontier of pinned foldPath. Nearest: authentication-path length frontier (#5669, honest path recovers the root iff its length is the tree height, not which siblings/node coordinates the fold depends on, with no split aggregation, essentiality or index rigidity), own queued buildTree influence frontier (#5696, subtree leaf interval and node coordinates of buildTree, not the authentication-path fold both schemes share), sibling-flip sensitivity (#4997, EthLib climb intermediate values), climb-order rigidity (#4971, permuted sibling order), FORS opening sibling counts (#5610/#5730, distinct sibling digests needed, not fold dependence). The whole-scheme signer correctness shape (#5507, credited 225) and FORS ancestor counting/address separation (#5371, rejected routine) are deliberately not revisited: this is an exact iff/essentiality/rigidity/attainment frontier with split aggregation across both schemes, not assembly or counting.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5669",
+      "relationship": "Distinct path-length record: honest XMSS/FORS authentication path recovers the root for all hashes iff its length is the tree height. This proves which siblings and node coordinates the pinned foldPath root depends on: sibling iff over all node functions, essentiality of every node coordinate, level/index rigidity, split aggregation and top-coordinate attainment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5696",
+      "relationship": "Distinct subtree record (own, queued): exact influence frontier of pinned HashSig buildTree, leaf interval iff and node-coordinate essentiality for a Merkle subtree. This is the complementary authentication-path fold foldPath that both schemes instantiate in verification, with sibling exactness and split aggregation at every cut."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4997",
+      "relationship": "Distinct sensitivity record: EthLib Merkle climb sibling-flip sensitivity, intermediate values agree iff the sibling prefix agrees. This is the pinned HashSig foldPath frontier over all levels, indices, node functions and sibling sequences, instantiated at the leanXMSS and leanSPHINCS tree folds and FORS recovery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4971",
+      "relationship": "Distinct rigidity record: XMSS authentication-path climb order rigidity, permuted sibling order reconstructs the root for all hashes iff identity. This rigidity is of the fold coordinates themselves: foldPath equality for all node functions, siblings and starting values iff levels equal and, above zero levels, indices equal."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5610",
+      "relationship": "Distinct sibling-count record: leanSPHINCS FORS opening path frontier, distinct siblings per level for 2^k leaves. This characterizes fold dependence directly, including the FORS forsTreeRecover split at every cut a <= forsTreeHeight, rather than counting distinct sibling digests."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5463",
+      "relationship": "Distinct agreement record: pinned leanSPHINCS merkleLevels agree with HashSig buildTree at every level with a truncation frontier. This is about foldPath itself in the identity monad for all node/sibling functions, plus its leanXMSS, leanSPHINCS hypertree and FORS instances."
+    }
+  ],
+  "research_direction": "Hash-based signatures: exact dependence frontier of pinned HashSig foldPath across leanXMSS and leanSPHINCS",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/tree/b813e6792/formal/Statement",
+        "title": "leanVM Statement: HashSignatures, LeanSphincs and LeanXmss (pinned b813e679)",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Defines HashSig.OverPermutation.foldPath, nodePayload, littleEndianBytes, LeanXmss.Verification.treeFold and Sphincs.Verification.treeFold/forsTreeRecover/forsLeafHash, whose exact dependence frontier is the statement; the track pins LeanVM@b813e679.",
+        "priority_evidence": "Checked 2026-12-29 against the pinned Statement sources used for local Lean verification."
+      },
+      {
+        "reference": "https://csrc.nist.gov/pubs/fips/205/final",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Merkle authentication-path background for the hash-based schemes whose pinned Lean definitions (treeFold and FORS recovery over foldPath) the statement is about; the frontier itself is about the pinned Lean definitions.",
+        "priority_evidence": "Standard reference for the scheme structure; the statement itself is about the pinned Lean definitions."
+      }
+    ],
+    "discovery_basis": "Fresh-candidate audit 2026-12-29: whole-scheme signer correctness (#5507) credited only 225 against a 475 expectation, read as assembly, FORS ancestor counting/address separation (#5371) was rejected routine, and the queued buildTree influence candidate (#5696) covers subtree dependence, so this candidate takes the complementary pinned surface the newest-700 title scan and search_code show unstated: the authentication-path fold foldPath shared by leanXMSS verification, the leanSPHINCS hypertree and FORS recovery. Split aggregation is induction on the second cut, using testBit and quotient shift laws. Locality is induction on levels. Sibling exactness necessity extracts, at the first differing level, a byte where the two sibling digests differ (littleEndianBytes 16 injectivity) and propagates that byte unchanged through the levels above by reading the payload half containing the current value; node essentiality injects 0 at one coordinate against a byte-preserving baseline root 1. Rigidity separates levels by a marker injected at the smaller level count, index bits by the head byte of the payload at the first differing bit, and the top quotient by a node function reading its index coordinate, with an OR-of-halves marker propagation above the injection level. Attainment changes only the top node coordinate to a constant target. The scheme clauses are the split law at the definitional foldPath instances treeFold (both schemes) and forsTreeRecover. Duplication scan of the newest 700 track PR titles (#5043-5742) and search_code for foldPath/treeFold/forsTreeRecover (all zero) on 2026-12-29 found no foldPath frontier record."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hashsig-foldpath-exact-frontier.json",
+    "reproduce": "pnp preflight on the PR (hosted 6-checker Lean verification of research/artifacts/hashsig-foldpath-exact-frontier.json, theorem Contribution.result, imports Statement.LeanSphincs and Statement.LeanXmss)"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted: duplication scan of the newest 700 track PR titles, pinned-module inspection, and authoring of the Lean exact dependence frontier proof for pinned HashSig foldPath."
+  },
+  "limitations": "Scope boundary: dependence is stated in the identity monad for arbitrary node and sibling functions, so it characterizes exactly which inputs can influence the folded root, not hash-collision resistance, query counts, or signer/verifier correctness. Sibling exactness and rigidity are universal over node functions (a fixed node function may ignore a sibling or coordinate); node essentiality and attainment are existential over node functions. The scheme clauses are split instances of the fold, not whole-scheme correctness or security statements."
+}
