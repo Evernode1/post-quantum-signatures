@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact lifecycle rigidity of pinned HashSig walkChain: identity, absorbing and in-window regimes, pair iff, attainment, both schemes (formal)",
+  "claim": "Contribution.result is stated over pinned leanVM@b813e679 objects (imports Statement.LeanSphincs and Statement.LeanXmss), zero custom definitions in the root statement and zero hypotheses. For HashSig.OverPermutation.walkChain over a step table of size n: (1) in every lawful monad, a zero-step walk is pure v and a walk splits at every cut: walkChain step s (a+b) v = walkChain step s a v >>= fun mid => walkChain step (s+a) b mid; (2) in the identity monad the regimes are exact: t = 0 returns v, an overshooting walk (0 < t and n < s+t) returns 0 for every step function and starting value, and an in-window walk (0 < t, s+t <= n) attains every target by changing only the last step position s+t-1, agreeing with any given step function at every other position; (3) pair rigidity iff: walkChain step s t v = walkChain step s' t' v for every step function and starting value holds iff t = t' = 0, or both walks overshoot (0 < t, n < s+t, 0 < t', n < s'+t'), or both are in-window with s = s' and t = t'; so (start, steps) is determined by the walk function exactly outside the identity and absorbing collapsed regimes; (4) whole-system instances: for leanXMSS Verification.chainWalk/recoverChain (every permutation, parameter, key, chain, digit) and leanSPHINCS Verification.chainWalk/recoverChain (every permutation, seed, layer, tree, leaf, chain, digit), opening to the codeword digit then recovering reaches the chainLength-1 endpoint, the walk splits at every cut, an overshooting walk is 0 in the identity monad, and recovery at the top digit is the identity.",
+  "novelty": "Duplication scan 2026-12-30 of MuncleUscles/post-quantum-signatures: newest 1700 PR titles and bodies (#4243-5942) scanned by keyword (walkChain in 13 bodies, lifecycle 0, equivalence class 0, pair classification 0, identity/absorbing regime 0); GitHub search_code for walkChain returns total_count 0 and the slug is absent from canonical research artifacts and submissions. No record classifies when two pinned chain walks are the same function. Nearest: chain window dependence (#5692, which step positions a walk reads, not when two (start, steps) pairs coincide for all step functions), walkChain semigroup law (#4459, closed unmerged, split composition without the regime classification or pair iff), hash-call schedule with checkpoint split (#4898, closed, invoked-index log and cost cap), executed-vs-essential step queries with overshoot collapse (#4337, query accounting, not function equality of pairs or last-step attainment), own foldPath exact frontier (#5846, final reject, Merkle path dependence deliberately not revisited), whole-scheme signer correctness (#5507, credited 225, assembly). This is the exact three-regime lifecycle of the chain walk itself: identity, absorbing and in-window, with the pair-rigidity iff, attainment at the last step, split aggregation at every cut, and both schemes' digit-opening/recovery endpoint as instances.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5692",
+      "relationship": "Distinct window-dependence record: a chain walk reads exactly its step window and recoverChain reads exactly steps digit to 2. This classifies when two walks are the same function of the step table and starting value: identity, absorbing or the same in-window (start, steps) pair, with last-step attainment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4459",
+      "relationship": "Distinct semigroup record (closed unmerged): walkChain split composition with foldPath/buildTree completeness and payload locality. This adds the exact identity/absorbing/in-window regime classification, the pair-rigidity iff over all step functions, and attainment by changing only the last step."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4898",
+      "relationship": "Distinct schedule record (closed): exact invoked-index log, verifier cost capped at table size and checkpoint split inside the table. This is about function equality of (start, steps) pairs across all step tables, including the collapsed identity and absorbing regimes a schedule does not distinguish."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4337",
+      "relationship": "Distinct step-query record: executed versus essential chain steps with overshoot collapse and query counts. This proves the overshooting regime is one of exactly three function regimes, that in-window pairs are rigid, and that every target is attained at the last step position alone."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5846",
+      "relationship": "Distinct own Merkle-path record (final reject): exact dependence frontier of pinned foldPath. This deliberately leaves path dependence and classifies the hash-chain walk lifecycle shared by both schemes' one-time signatures instead."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5507",
+      "relationship": "Distinct whole-scheme record (credited 225): signer correctness assembly. This is not assembly: it is the exact regime and pair-rigidity classification of the pinned walkChain both schemes instantiate, with digit opening plus recovery reaching the endpoint as one instance."
+    }
+  ],
+  "research_direction": "Hash-based signatures: exact lifecycle rigidity of pinned HashSig walkChain across leanXMSS and leanSPHINCS",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/tree/b813e6792/formal/Statement",
+        "title": "leanVM Statement: HashSignatures, LeanSphincs and LeanXmss (pinned b813e679)",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Defines HashSig.OverPermutation.walkChain, chainLength, WinternitzDigit, and both schemes' Verification.chainWalk/recoverChain, whose exact lifecycle classification is the statement; the track pins LeanVM@b813e679.",
+        "priority_evidence": "Checked 2026-12-30 against the pinned Statement sources used for local Lean verification."
+      },
+      {
+        "reference": "https://csrc.nist.gov/pubs/fips/205/final",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "WOTS+ hash-chain background for the one-time signatures whose pinned Lean chain walks the statement classifies; the classification itself is about the pinned Lean definitions.",
+        "priority_evidence": "Standard reference for the scheme structure; the statement itself is about the pinned Lean definitions."
+      }
+    ],
+    "discovery_basis": "Fresh-candidate audit 2026-12-30: the foldPath dependence frontier (#5846) was final-rejected and routine path-counting/dependence shapes are being rejected, whole-scheme signer correctness (#5507) credited only 225 read as assembly, and FORS ancestor counting/address separation (#5371) was rejected routine, so this candidate takes the pinned surface the newest-1700 title/body scan shows unclassified: when two HashSig walkChain walks are the same function. Split aggregation is induction on the second cut with bind associativity in any lawful monad. The absorbing regime is the last-step overflow guard in the identity monad (in a general monad earlier effects can fail, so absorption is stated only in Id, while identity and split hold in every lawful monad). Attainment changes only the last step to a constant target. Pair rigidity separates regimes with constant step functions and separates distinct in-window windows with an accumulating indicator step at a position in the symmetric difference of the two windows, so the walk value counts visits to that position. The scheme clauses are the split law at the definitional walkChain instances chainWalk/recoverChain of both schemes, at digit plus (chainLength-1-digit) equals chainLength-1. Duplication scan of the newest 1700 track PR titles and bodies (#4243-5942), search_code for walkChain (total_count 0) and slug absence on canonical research on 2026-12-30 found no lifecycle-rigidity record."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hashsig-walkchain-regime-rigidity.json",
+    "reproduce": "pnp preflight on the PR (hosted 6-checker Lean verification of research/artifacts/hashsig-walkchain-regime-rigidity.json, theorem Contribution.result, imports Statement.LeanSphincs and Statement.LeanXmss)"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted: duplication scan of the newest 1700 track PR titles and bodies, pinned-module inspection, and authoring of the Lean exact lifecycle rigidity proof for pinned HashSig walkChain."
+  },
+  "limitations": "Scope boundary: rigidity and attainment are universal/existential over step functions in the identity monad, so they classify the walk as a function of its step table, not the behaviour of one fixed tweakable hash or hash-collision resistance. Absorption at 0 is stated in the identity monad only: in a general monad an overshooting walk still runs the earlier step effects, which can fail or diverge, so only identity and split aggregation are claimed in every lawful monad. The scheme clauses are chain-walk instances, not whole-scheme correctness or security statements."
+}
